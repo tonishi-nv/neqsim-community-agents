@@ -1,8 +1,10 @@
 # Improve the workflow engineers already use
 
 Presentation manuscript for Equinor engineers and developers. Updated with the
-actual VS Code tool records from 2 December 2026. This is the slide content and
-speaker-note draft, not an exported PowerPoint. It follows [PRESENTER.md](../PRESENTER.md).
+actual VS Code tool records from 2 December 2026. This manuscript accompanies the
+[editable PowerPoint](equinor-copilot-engineering-demo-draft.pptx) and
+[offline PDF](equinor-copilot-engineering-demo-draft.pdf).
+It follows [PRESENTER.md](../PRESENTER.md).
 
 **Design:** 16:9, white background, charcoal text, NVIDIA green `#76B900` for one
 accent rule or the changed instruction. Use plain tables and diagrams, no stock
@@ -309,4 +311,16 @@ Capture A–F above at readable zoom, showing the actual selected agent and run 
 Use screenshots as additions, not replacements for the saved evidence. Copy the
 `presentation` folder and supporting Markdown/SVG files to the presentation laptop
 beforehand. Local PNGs and saved text do not require SSH, internet, or inference.
-The editable PPTX/PDF export remains a separate presentation-authoring step.
+The PPTX contains editable text, diagrams, tables, screenshot placeholders, and
+speaker notes. Replace the six screenshot placeholders with real UI captures as
+available. The PDF is the rendered offline fallback; it does not include notes.
+
+To rebuild from the example directory with a separate presentation dependency:
+
+```bash
+uv run --no-project --with python-pptx==1.0.2 python scripts/build_presentation.py
+libreoffice --headless --convert-to pdf --outdir presentation \
+  presentation/equinor-copilot-engineering-demo-draft.pptx
+```
+
+The builder reads the saved public evidence and performs no model inference.

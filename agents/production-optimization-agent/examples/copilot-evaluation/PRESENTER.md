@@ -9,7 +9,9 @@ production-screening example. The demo tests orchestration of the four public
 screening skills. It does not perform a rigorous NeqSim plant optimization.
 
 For the slide-by-slide version with speaker notes and screenshot placeholders, use
-[the updated presentation draft](presentation/DEMO-DRAFT.md). The latest recorded
+[the editable PowerPoint](presentation/equinor-copilot-engineering-demo-draft.pptx),
+[offline PDF](presentation/equinor-copilot-engineering-demo-draft.pdf), or
+[slide manuscript](presentation/DEMO-DRAFT.md). The latest recorded
 VS Code pair is in [the live UI comparison](presentation/live-ui/comparison/COMPARISON.md);
 the older SDK rehearsals remain separate.
 
