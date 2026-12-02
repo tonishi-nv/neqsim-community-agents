@@ -29,3 +29,8 @@ a validated NeqSim optimization study or qualified engineering judgement. All
 outputs require human review before use.
 
 See [AGENT.md](AGENT.md) for the full specification.
+
+## Examples
+
+- [Production optimization screening](examples/production-optimization-screening.md): public train and illustrative screening outcome.
+- [Agent evaluation with Copilot](examples/production-optimization-agent-evaluation.md): an engineering brief and CSV study, Copilot execution, and a measured instruction improvement with Relay and Helix. Includes a live presenter guide and recorded screenshot fallback.

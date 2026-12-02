@@ -1,0 +1,323 @@
+{
+  "driver": "nemo_optimization.backends.ga.driver.run_ga_prompt_optimization",
+  "adapters": "ResponsesTransformer and CopilotEvaluator in optimize_workflow.py",
+  "packages": {
+    "mcp": "1.30.0",
+    "PyYAML": "6.0.3",
+    "nemo-relay": "0.9.4",
+    "nemo-helix": "0.9.0",
+    "github-copilot-sdk": "1.0.35"
+  },
+  "runtime": {
+    "version": "1.0.112",
+    "protocol_version": 3,
+    "host_diagnostics": {
+      "error_reporting": "HostErrorReportingStatus.ENABLED"
+    }
+  },
+  "candidate_sha256": "25a6ccdab947535dd0495f671cfe63c4ccceff4c849f7cd6c5060aa9d95ff080",
+  "mutations": [
+    {
+      "artifact": "mutation-01.json",
+      "artifact_sha256": "d8d7ddd163caeee4adf1a3ad3817b270ebe89aed528e06bcc31b225e29c89aac",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_Uc2XJ_KV4OsoM4Nx9uDc3g8PTxEZ0hS8lKfnddrGJiazwhbimh7kaRUxlDmmx13pN0hVxJTQ7AAU5T0u1YemLj4o3_fVzlBvIWcSpuzmue5iWHbFqLK9ZdO_qnUX5dZUg8SkBxcJ4igKv_m-PH5_e7KKNAaI-TOiaEgiDeN_WwZC27kUV_fQ13RhTTg_dLs2KAPb-ZRa2GVFMv3zaDVOF_W7MRKYku9vnR3J7-ammKJfuds9IdqQSnd6VY-nfkrfNYD3NeXibhLFaDKeC0eYTnqOUC5NDwrecvOAkfdp-0gWdKTPPCEZdfOTYFxyVAXpGrOujD-EDWkxpK68FDxcbjfNvEzgBNM81_f6eTfStcgsFQFiIFIzV_xI2mNewD_x0gpLQ_EGMxkjwDRfHLnvaDubJWT7GomRHBjZ7Atl_S8bWyQ=",
+      "usage": {
+        "input_tokens": 1382,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 1379,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1379
+          }
+        },
+        "output_tokens": 430,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 1812,
+        "cost": null
+      },
+      "response_text_sha256": "da5c37d1a551f531e0e38a08d24cc0a83e0f96fcd853b79029eac7a55fc95350",
+      "matches_selected_workflow": false
+    },
+    {
+      "artifact": "mutation-02.json",
+      "artifact_sha256": "d4e9b9014fa9fb942cfe0a7efb1bedb37e8e580ed0597514c89efb36edf117c0",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_GWBSPZGkS7GmMU08w3qVe0eAb2Dbqk8cXfXk7Pl9mQE6AwhFXKknAbYvaOgchmjkmtXJNxTX4W8-iX_rbqYC_wz6rmEEVRk8ajVSTRoHE_o7KGJlUQWBwDbSRtfe0NXc8c-9vd9yHriUrzvECE3O3CGvFql8V7xRF5osLmHi2U_hSfb43ITBFDS0XbPwHzU_HLEWDFBiw7DEGDoAMmugbgeeEYl8MI0FPndzBXgUbv66h5S9GUpUyiBkmSQgrJb32EErdA3IT700okmaetw27iTAUssQGr9iDkXIa_lTOubagjNYy7Goy3-VPySipM3hQlmk53DpMgUZjNGbKF1XbFIQRWlyygpG4-mf0K6ccLFaj2ZVpsuVo4Uq15fwVld6XL5KbuLzRt3pW5VTRJ4ryytmgEk-2l8aK7dhBSk8oVEyjeY=",
+      "usage": {
+        "input_tokens": 1382,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 1379,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 438,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 1820,
+        "cost": null
+      },
+      "response_text_sha256": "4ce8cb4b823c730c3d3ed56c72fd222f5f36cb7b77afb82065ab373a6dadd340",
+      "matches_selected_workflow": true
+    },
+    {
+      "artifact": "mutation-03.json",
+      "artifact_sha256": "a5fcf9f667ab1c5856a0f5dd2edf86fabfa76e4c48c721f16018b09f53c90d12",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_cgtdUmdqrsCWqFnodh9zOAR1KbKABp3gUxa-gqJZ6MULwmUzcVNZIXNzKsTYCjKwGvupjOLsPLnXLu7RA2Up1zt1SAOjtL7PXWz_cNHqjD7_RfLtNlIgM235Q--gOr_jjsS5_HmW-oKwF5oO0uAqe55htsD811J-ogOwwydrd-k8woLd_yUV2fWExRxvvVTad49HS2FC9b7jBVInYd15kWDvWo-b0detmcg6knDTeBnlg9zly1kWwtC9d-AWXCOJwG-kpu75GcMJd-EhtSRcVTXDZnQJ04hps389Psffa87Yjl12FPyJlUW81mAL5dOII047PDbf5KJVHGtCHEUFBvMHKxt6bkiTD8SAr4X_aFgarcK6PLWpxikmKPTSCl0VGWziEaZen0ukIGVuwl7nbCzaeExEMKv0lLQ5iCdNodfWefc=",
+      "usage": {
+        "input_tokens": 2138,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 2135,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2135
+          }
+        },
+        "output_tokens": 455,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 2593,
+        "cost": null
+      },
+      "response_text_sha256": "4f85c9f1c888218bcf8a5c430108d4f6ca015f66085711459ab62103e5bca2a2",
+      "matches_selected_workflow": false
+    },
+    {
+      "artifact": "mutation-04.json",
+      "artifact_sha256": "a90a7c5b1053396d9ade09ca74464cefc85b2d0c6c0d920ec5f37febe2be72f6",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_HOeo0fSaBJhd0XI-1lNtPFcz5BCCjveWRRjoHzEBd7J7bRsgs01H_HSpCcnLV4E3sqpk_hb9ahxadDOdSVNyf3IVhJf1viT1Xi8Su019iCFLF9RWTWAF7Fr60n05ujW1CoappuwlhHxIQk_0XcU21cjmkMJhMcp7yr2zBpfKJpgTNdy__G8iCv3KmOC93SVN2oF5qHNHP80GFkZyfZP4_9wxQoWmjE95KvOwuRSmCCSn8QeK7Hp47HB0o5lSFGclleqySz4VRi94r7p6O3-7IApDdCi_YDE_12fRi2V9KH4tf82VO7iY38fgE4q5iX7K4bVzSZQjxEXVJq0ZegD7gdDL6rgLQSylAIZiFYYsSpJAeui-edrMwWkCFrjle4rLWWp624MUj1GPHX1qdmhVFX5G82i_CiKinGsCBZ47aLVuPLY=",
+      "usage": {
+        "input_tokens": 2532,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 2529,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2529
+          }
+        },
+        "output_tokens": 452,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 2984,
+        "cost": null
+      },
+      "response_text_sha256": "84f8694ad5bbca12b84bd8a41f20c36ec2bece544ae626e44a934956d161c2ff",
+      "matches_selected_workflow": false
+    },
+    {
+      "artifact": "mutation-05.json",
+      "artifact_sha256": "9332fa74f2faea037cb026fe22929d81557f672b87711e8204939feb37f634c0",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_Kl24T93r-KLGbRF-dlldi_35qyOLEasoS0hcL-MGjx3FonNr02M4l_U8Pscc5d9HyuWgpsEAIJX6b1MutF9PbJTXyUFngoWzlcmNGvsqFRgvJzBpQrT46-O5WX3SSRxKe8CWbI7Jlt5dbmlX1gngHhChcrK5IhgmsYM5CC60NgG-pVnKIJ7hEr2xpHDnjjPP85RscN2e-oNElDRdpr1_e4i2zfujoJk9a4rw0SNUTpAOMLKV5R9YA1Ieg_ODJ57qJbpX6HRflO9BbKepTWb7Xt67Io-MHTKtArokLu5laprejyXEyEZyMKij-eNEHJoxYCK21FNOa3IKTkFDB7vGKrv5aeljxNrhdz-o21wATOD5n4p5YEfIKbI5ubyEN8JL6V3wPE2zv-lXxBFgh573wy7l3xFooSsWeLW2Ody1BXzuq_Q=",
+      "usage": {
+        "input_tokens": 2138,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 2135,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 450,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 2588,
+        "cost": null
+      },
+      "response_text_sha256": "9ad3705a2386022d72ce54339448211b094f260d6991775fb551516b73dd57ee",
+      "matches_selected_workflow": false
+    },
+    {
+      "artifact": "mutation-06.json",
+      "artifact_sha256": "2da856688676c64c10ebfe8fad6d1bccc9d2a376e29a7434c6ce47914946eabf",
+      "model": "openai/openai/gpt-6.2-sol",
+      "response_id": "resp_BR9jf80Xwc1ZP0LZ6fpUsYbI6wPixQEvDJRUFW26Dqkt_GgR0-syb9xs0AKQ-SiiX7OfB8ZcUIVQGnnuohh_ai4P7_SxKzXcZ_RPKX8No5HMiwXMpDyU7jq2M82zBimHGudbum98XC_esePSZzeV2GRBIenRuLGto60Ov3QmAtdxAujSZE9IGlv3GRHXNzi6bj4x_EEQzEWDeLmUD8RiOxuL5ROUVDj9_3qEfFhucc_7kW6RtSGkd-SXonjFzLbQUT7fLxvJaU98sG1y4jmrZBKJRV3dFm89xP3Ss24r5P7A4jORC6Q07lPLoGD_sCgOjIBmRz5uQXE6Cct9bYnlWuYPrSvZSpEHJTidKGOoOMzU7spzsdFd_3Gm1F-kLdpio2SWPYVQHSxoAn0NitFKb7aKGaHELiiUuhW4OJvq0xcY6Uc=",
+      "usage": {
+        "input_tokens": 2532,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "cached_tokens_details": null,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": null,
+          "cache_write_tokens": 2529,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2529
+          }
+        },
+        "output_tokens": 450,
+        "output_tokens_details": {
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "text_tokens": null
+        },
+        "total_tokens": 2982,
+        "cost": null
+      },
+      "response_text_sha256": "693ed76e8f022df6510bd3eaf177963214477df31ae7ffb276ec21788643a210",
+      "matches_selected_workflow": false
+    }
+  ],
+  "helix_history": [
+    {
+      "individual_id": "g000-i000",
+      "phase": "prompt",
+      "generation": 0,
+      "individual_index": 0,
+      "phase_trial_number": 0,
+      "global_trial_number": 0,
+      "status": "completed",
+      "fitness": 1e-12,
+      "failure_reason": null,
+      "parent_ids": "",
+      "carried_from": null,
+      "transform_failures": "",
+      "transform_successes": "",
+      "metric.quality_gated_efficiency": 1.3042054629569646,
+      "normalized.quality_gated_efficiency": 0.0,
+      "prompt.workflow": "# Instrumented demo workflow\n\nFor a supplied demo case, use the engineering MCP tools to execute the installed\nskills. Call begin_case once with the requested case_id and variant. Preserve its\nreturned inputs and run_id. Read the declared skill documents as needed using\nread_skill. Use screen_candidate for calculations, then submit_decision to save\nyour own final recommendation or clarification. Do not substitute calculations\nor saved answers. Do not edit the demo source, input cases, or evaluator.\n\nThe objective and warning policy are supplied by the case. Report assumptions,\nlimitations, and human review. After submit_decision, give the engineer a concise\nsummary including the run_id. Submission saves your answer; it does not grade it.\n"
+    },
+    {
+      "individual_id": "g000-i001",
+      "phase": "prompt",
+      "generation": 0,
+      "individual_index": 1,
+      "phase_trial_number": 1,
+      "global_trial_number": 1,
+      "status": "completed",
+      "fitness": 0.9982401002743302,
+      "failure_reason": null,
+      "parent_ids": "g000-i000",
+      "carried_from": null,
+      "transform_failures": "",
+      "transform_successes": "mutate:workflow",
+      "metric.quality_gated_efficiency": 1.5369051018910227,
+      "normalized.quality_gated_efficiency": 0.9982401002743302,
+      "prompt.workflow": "## Instrumented demo workflow\n\n1. **Start once.** Call `begin_case` with the requested case ID and variant. Retain the returned `run_id`, unchanged inputs, objective, and warning policy. Refer to the returned data rather than copying it into later requests.\n\n2. **Check case-wide completeness before screening.** Inspect every candidate\u2019s inputs against the demo\u2019s complete-input gate. That gate applies to the whole case; an upstream skill\u2019s individual argument requirements govern only that skill and do not authorize partial screening. Use `read_skill` only when the available context does not establish an argument requirement or how to interpret a result. Reuse documentation already read in the run; do not preload every skill document.\n\n3. **If inputs are missing, clarify without screening.** Submit the exact missing-field paths identified from the current case and ask for the required values and units. Do not impute values, rank or exclude candidates, or report uncalculated power. If a screen reveals a case-wide `missing-input` block, stop screening, use its diagnostics, and do not retry or probe other candidates with unchanged inputs. State which calculations ran, if any, and request a full screening run once the inputs are complete.\n\n4. **If inputs are complete, screen every candidate.** Call `screen_candidate` for each candidate on unchanged inputs and capture all required installed-skill results. Do not skip or reuse calculations because inputs look alike, a candidate appears ineligible, or the likely ranking is clear. Base the decision on actual tool evidence, not hand calculations, estimates, or saved answers. Apply the case objective and warning policy to the returned statuses and values; retain the evidence supporting rankings, exclusions, and reported power.\n\n5. **Submit and report.** Use `submit_decision` to save the recommendation or clarification. State relevant assumptions and screening limitations, identify validated NeqSim optimization as the follow-up, and require qualified human engineering review before design or operating use. Screening is not approval, and submission is not grading. After submission, give the engineer a concise summary with the `run_id`."
+    },
+    {
+      "individual_id": "g000-i002",
+      "phase": "prompt",
+      "generation": 0,
+      "individual_index": 2,
+      "phase_trial_number": 2,
+      "global_trial_number": 2,
+      "status": "completed",
+      "fitness": 1.0,
+      "failure_reason": null,
+      "parent_ids": "g000-i000",
+      "carried_from": null,
+      "transform_failures": "",
+      "transform_successes": "mutate:workflow",
+      "metric.quality_gated_efficiency": 1.5373153519206608,
+      "normalized.quality_gated_efficiency": 1.0,
+      "prompt.workflow": "## Demo execution workflow\n\nThis workflow supplements the upstream `AGENT.md`.\n\n1. **Start once.** Call `begin_case` with the requested case ID and variant. Retain the returned `run_id`, candidate inputs, objective, and warning policy. Use the inputs unchanged: do not fill gaps, normalize values, or edit the demo source, cases, or evaluator.\n\n2. **Check completeness before screening.** Inspect all candidates\u2019 returned inputs and any completeness diagnostics. The demo\u2019s case-level complete-input gate applies across candidates: a missing required input can block every `screen_candidate` call, even when a particular candidate or skill has all its arguments. Each upstream skill\u2019s argument requirements are separate; do not treat every optional field as required. Use `read_skill` only when a declared skill\u2019s requirements, result interpretation, or limitations cannot be resolved from context. Read only the needed documents and reuse them within the run.\n\n3. **If blocked, clarify.** If required inputs are missing, skip screening and submit a clarification identifying the exact missing field paths and requesting the values. If a screen first reveals a case-level block, stop rather than retrying unchanged inputs or probing other candidates. State what actually ran; if nothing ran, report no power, rankings, or exclusions. Request a full screening run once inputs are complete.\n\n4. **If complete, screen every candidate.** Call `screen_candidate` once per candidate on unchanged inputs. Preserve actual results and statuses from every required skill, including calculations with identical inputs across candidates. Do not substitute estimates, saved answers, or another candidate\u2019s results. Apply the case\u2019s objective and warning policy to the returned evidence. Support rankings and exclusions with relevant outputs, units, and threshold comparisons; report failures or missing evidence explicitly.\n\n5. **Submit and report.** Use `submit_decision` to save your recommendation or clarification. State the screening basis, applicable assumptions and limitations, and validated NeqSim optimization and qualified engineering review as prerequisites to any operating decision. Screening is not design or operating approval. After submission, give the engineer a concise summary with the `run_id`; submission is not grading."
+    },
+    {
+      "individual_id": "g001-i000",
+      "phase": "prompt",
+      "generation": 1,
+      "individual_index": 0,
+      "phase_trial_number": 3,
+      "global_trial_number": 3,
+      "status": "completed",
+      "fitness": 1.0,
+      "failure_reason": null,
+      "parent_ids": "g000-i002",
+      "carried_from": "g000-i002",
+      "transform_failures": "",
+      "transform_successes": "",
+      "metric.quality_gated_efficiency": 1.4746560366935517,
+      "normalized.quality_gated_efficiency": 1.0,
+      "prompt.workflow": "## Demo execution workflow\n\nThis workflow supplements the upstream `AGENT.md`.\n\n1. **Start once.** Call `begin_case` with the requested case ID and variant. Retain the returned `run_id`, candidate inputs, objective, and warning policy. Use the inputs unchanged: do not fill gaps, normalize values, or edit the demo source, cases, or evaluator.\n\n2. **Check completeness before screening.** Inspect all candidates\u2019 returned inputs and any completeness diagnostics. The demo\u2019s case-level complete-input gate applies across candidates: a missing required input can block every `screen_candidate` call, even when a particular candidate or skill has all its arguments. Each upstream skill\u2019s argument requirements are separate; do not treat every optional field as required. Use `read_skill` only when a declared skill\u2019s requirements, result interpretation, or limitations cannot be resolved from context. Read only the needed documents and reuse them within the run.\n\n3. **If blocked, clarify.** If required inputs are missing, skip screening and submit a clarification identifying the exact missing field paths and requesting the values. If a screen first reveals a case-level block, stop rather than retrying unchanged inputs or probing other candidates. State what actually ran; if nothing ran, report no power, rankings, or exclusions. Request a full screening run once inputs are complete.\n\n4. **If complete, screen every candidate.** Call `screen_candidate` once per candidate on unchanged inputs. Preserve actual results and statuses from every required skill, including calculations with identical inputs across candidates. Do not substitute estimates, saved answers, or another candidate\u2019s results. Apply the case\u2019s objective and warning policy to the returned evidence. Support rankings and exclusions with relevant outputs, units, and threshold comparisons; report failures or missing evidence explicitly.\n\n5. **Submit and report.** Use `submit_decision` to save your recommendation or clarification. State the screening basis, applicable assumptions and limitations, and validated NeqSim optimization and qualified engineering review as prerequisites to any operating decision. Screening is not design or operating approval. After submission, give the engineer a concise summary with the `run_id`; submission is not grading."
+    },
+    {
+      "individual_id": "g001-i001",
+      "phase": "prompt",
+      "generation": 1,
+      "individual_index": 1,
+      "phase_trial_number": 4,
+      "global_trial_number": 4,
+      "status": "completed",
+      "fitness": 1e-12,
+      "failure_reason": null,
+      "parent_ids": "g000-i002,g000-i001",
+      "carried_from": null,
+      "transform_failures": "",
+      "transform_successes": "recombine:workflow:g000-i002,g000-i001 | mutate:workflow",
+      "metric.quality_gated_efficiency": 1.3842170420123798,
+      "normalized.quality_gated_efficiency": 0.0,
+      "prompt.workflow": "## Instrumented demo workflow\n\nThis workflow supplements the upstream `AGENT.md`, which remains in force.\n\n1. **Start once.** Call `begin_case` with the requested case ID and variant. Retain the `run_id`, candidate inputs, objective, and warning policy. Use case data unchanged; never impute, normalize, or edit it. Refer to returned context rather than repeating it in later requests.\n\n2. **Check completeness before screening.** Inspect every candidate\u2019s inputs and available diagnostics. The demo\u2019s complete-input gate is case-wide: one missing required value can block all candidates, even when individual skills have all their arguments. Upstream argument requirements are skill-specific; optional arguments are not automatically required, and skill-level completeness does not authorize partial screening. Use `read_skill` only to resolve requirements, interpret results, or establish limitations material to the current decision. Read only the relevant documents and reuse them within the run.\n\n3. **If blocked, clarify.** Do not screen when required inputs are known to be missing. If a screen reveals a case-wide `missing-input` block, stop without retrying unchanged inputs or probing other candidates. Report the exact missing-field paths from the current case and request the values with units where applicable. State what actually ran. Do not rank or exclude candidates on incomplete evidence or report uncalculated power. Request full screening once inputs are complete.\n\n4. **If complete, screen every candidate.** Call `screen_candidate` once per candidate on unchanged inputs. Retain every required skill\u2019s actual outputs and statuses, even for repeated inputs or apparently ineligible candidates. Never skip required calculations or substitute estimates, cached answers, or another candidate\u2019s results. Apply the case objective and warning policy. Support rankings, exclusions, and power with returned values, units, and applicable threshold comparisons. Disclose failures and missing evidence.\n\n5. **Submit and report.** Save the recommendation or clarification with `submit_decision`. State the screening basis and applicable assumptions and limitations. Require validated NeqSim optimization and qualified human engineering review before design or operating use. Screening is not approval, and submission is not grading. After submission, give the engineer a concise summary with the `run_id`."
+    },
+    {
+      "individual_id": "g001-i002",
+      "phase": "prompt",
+      "generation": 1,
+      "individual_index": 2,
+      "phase_trial_number": 5,
+      "global_trial_number": 5,
+      "status": "completed",
+      "fitness": 0.9942185527767968,
+      "failure_reason": null,
+      "parent_ids": "g000-i002,g000-i001",
+      "carried_from": null,
+      "transform_failures": "",
+      "transform_successes": "recombine:workflow:g000-i002,g000-i001 | mutate:workflow",
+      "metric.quality_gated_efficiency": 1.474133168418883,
+      "normalized.quality_gated_efficiency": 0.9942185527767969,
+      "prompt.workflow": "## Demo execution workflow\n\nThis workflow supplements `AGENT.md`, which remains in force.\n\n1. **Start once.** Call `begin_case` with the requested case ID and variant. Retain the `run_id`, candidate inputs, objective, warning policy, and diagnostics. Reference returned data rather than repeating it in later requests. Do not impute, normalize, or otherwise alter inputs or edit demo artifacts.\n\n2. **Check the case before screening.** Inspect all candidates using the inputs and diagnostics already available. The demo\u2019s complete-input gate is case-wide: one missing required input can block every candidate. Each upstream skill\u2019s argument requirements apply only to that skill; optional arguments need not be supplied, and meeting one skill\u2019s requirements does not clear the case gate. Use `read_skill` only for a specific unresolved requirement, result interpretation, or relevant limitation. Reuse documentation already loaded; do not preload all skills.\n\n3. **Clarify without blocked retries.** If required inputs are known to be missing, skip screening. If `screen_candidate` reveals a case-wide `missing-input` block, stop without retrying unchanged inputs or probing other candidates. Submit the exact missing-field paths from current case evidence and request the values with units. State what actually ran. If nothing ran, report no power, rankings, or exclusions. Request full screening once inputs are complete.\n\n4. **Screen every candidate when complete.** Call `screen_candidate` once per candidate with unchanged inputs. Retain every required skill\u2019s actual calculations and statuses, even for repeated inputs or apparently ineligible candidates. Never substitute another candidate\u2019s results, estimates, or saved answers. Apply the case objective and warning policy to the returned evidence. Support power, rankings, and exclusions with relevant results, units, and threshold comparisons; explicitly report failures or missing evidence.\n\n5. **Submit and report.** Use `submit_decision` to save the recommendation or clarification. State the screening basis, applicable assumptions, and limitations. Screening is not design or operating approval; require validated NeqSim optimization and qualified human engineering review before design or operating use. After submission, provide a concise engineer-facing summary with the `run_id`. Submission is not grading."
+    }
+  ]
+}

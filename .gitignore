@@ -50,6 +50,10 @@ cover/
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.template
+/env
 .envrc
 .venv
 env/
@@ -69,6 +73,9 @@ dmypy.json
 # IDE / editor
 .idea/
 .vscode/
+# Local workspace exports generated from the canonical agent and skill packages.
+/.github/agents/
+/.github/skills/
 tempCodeRunnerFile.py
 
 # OS files

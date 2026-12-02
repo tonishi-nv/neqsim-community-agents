@@ -1,0 +1,7 @@
+nemo-relay==0.9.4
+nemo-helix[nhx-evals-sdk,nemo-agent-optimization-plugin]==0.9.0
+mcp==1.30.0
+opentelemetry-proto==1.45.3
+github-copilot-sdk==1.0.35
+python-dotenv==1.2.4
+PyYAML==6.0.3

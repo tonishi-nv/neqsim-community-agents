@@ -1,0 +1,23 @@
+.deps/
+.venv/
+.venv-basic/
+.github/
+work/
+traces/
+runs/
+rehearsals/
+reports/
+optimization/
+.cache/
+__pycache__/
+.pytest_cache/
+# Local credentials and editor backups; only public sample data belong in Git.
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.bak
+*.tmp
+# Offline deck drafts and duplicated source material stay local until finalized.
+slides/

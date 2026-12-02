@@ -448,6 +448,15 @@ def check_hardcoded_local_paths(agent_dir):
     ):
         paths.extend(agent_dir.glob(pattern))
     for path in sorted(set(paths)):
+        # Locally created example environments and dependency checkouts are not
+        # shipped agent source. Keep checking authored files beside them.
+        parents = path.relative_to(agent_dir).parents
+        if any(
+            (agent_dir / parent / "pyvenv.cfg").is_file()
+            or (parent != Path(".") and (agent_dir / parent / ".git").exists())
+            for parent in parents
+        ):
+            continue
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
         except OSError:

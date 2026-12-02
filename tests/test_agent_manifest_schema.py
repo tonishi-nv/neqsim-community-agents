@@ -100,6 +100,23 @@ class AgentManifestSchemaTests(unittest.TestCase):
             errors = validator.check_python_runtime_instructions(agent_dir)
         self.assertEqual(len(errors), 1)
 
+    def test_example_environments_do_not_hide_authored_path_errors(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            agent_dir = Path(temp_dir)
+            example = agent_dir / "examples" / "evaluation"
+            environment = example / ".venv"
+            environment.mkdir(parents=True)
+            (environment / "pyvenv.cfg").write_text("home = configured-python\n")
+            (environment / "third_party.py").write_bytes(b"# coding: big5\n\xa4\xa4")
+            dependency = example / ".deps" / "downloaded-repo"
+            dependency.mkdir(parents=True)
+            (dependency / ".git").mkdir()
+            (dependency / "unrelated.py").write_bytes(b"# coding: big5\n\xa4\xa4")
+            (example / "example.py").write_text('source = "/home/author/project"\n')
+            errors = validator.check_hardcoded_local_paths(agent_dir)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("example.py", errors[0])
+
     def test_hardcoded_author_machine_path_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             agent_dir = Path(temp_dir)

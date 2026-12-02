@@ -1,0 +1,137 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Copilot demo: 01 - Preview setup",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "setup.sh",
+        "--plan"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 02 - Install workspace agent and skills",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "setup.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 03 - Check workspace setup",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "scripts/check_setup.py",
+        "--scope",
+        "workspace",
+        "--environment",
+        ".venv-basic"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 04 - Install NVIDIA integration",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "install_integration.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 05 - Start trace collector and evidence viewer",
+      "type": "process",
+      "command": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation/.venv/bin/python",
+      "args": [
+        "scripts/observability.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 06 - Evaluate latest submitted run",
+      "type": "process",
+      "command": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation/.venv/bin/python",
+      "args": [
+        "scripts/evaluate.py",
+        "latest"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 07 - Attach native trace to latest run",
+      "type": "process",
+      "command": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation/.venv/bin/python",
+      "args": [
+        "scripts/attach_native.py",
+        "latest"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 08 - Compare before and after runs",
+      "type": "process",
+      "command": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation/.venv/bin/python",
+      "args": [
+        "scripts/compare_runs.py",
+        "${input:beforeRunId}",
+        "${input:afterRunId}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Copilot demo: 09 - Apply candidate instructions after evaluation",
+      "type": "process",
+      "command": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation/.venv/bin/python",
+      "args": [
+        "scripts/configure_integration.py",
+        "--candidate",
+        "--workflow",
+        "optimized-workflow.md"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/agents/production-optimization-agent/examples/copilot-evaluation"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "beforeRunId",
+      "type": "promptString",
+      "description": "Before: instrumented unchanged-baseline run ID from stage 2 (not the plain first run)"
+    },
+    {
+      "id": "afterRunId",
+      "type": "promptString",
+      "description": "After: instrumented candidate run ID from stage 4"
+    }
+  ]
+}

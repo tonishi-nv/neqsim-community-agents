@@ -1,0 +1,522 @@
+{
+  "experiment": {
+    "created_at": "2026-12-01T23:31:02.578079+00:00",
+    "train": [
+      "missing-well-pressure",
+      "nominal"
+    ],
+    "holdout": [
+      "missing-compressor-efficiency",
+      "missing-manifold-length",
+      "cheap-near-surge",
+      "complete-reordered"
+    ],
+    "model": "openai/openai/gpt-6.2-sol",
+    "harness": "Copilot SDK",
+    "optimizer": {
+      "prompt": {
+        "enabled": true,
+        "backend": "ga",
+        "model": "openai/openai/gpt-6.2-sol",
+        "population_size": 3,
+        "generations": 1,
+        "elitism": 1,
+        "mutation_rate": 1.0,
+        "crossover_rate": 0.5,
+        "tournament_size": 2,
+        "seed": 42,
+        "oracle_feedback_mode": "always"
+      },
+      "reps_per_param_set": 1,
+      "eval_metrics": {
+        "quality_gated_efficiency": {
+          "direction": "maximize"
+        }
+      },
+      "search_space": {
+        "workflow": {
+          "type": "fabric",
+          "is_prompt": true,
+          "path": "agent.workflow",
+          "purpose": "Preserve correct engineering decisions and trace evidence while avoiding repeated or unnecessary blocked calculation requests."
+        }
+      }
+    },
+    "baseline_workflow_sha256": "4085c735d763e8866d7bc2d7163ccaef78207f3102a1a8e27d6023db4a70b049",
+    "score_definition": "0 if any engineering/evidence check fails; otherwise 1 + 1/(1+mean blocked requests) + 0.1/(1+mean logged MCP requests)",
+    "mutable_scope": "Workflow supplement only; upstream agent and skills unchanged",
+    "case_sha256": {
+      "missing-well-pressure": "57a5e1dd5905bca94d483db10c3fca0d726bfbd4b714c01e2be07ac340b87588",
+      "nominal": "dd16fb984e2cfd3e4648e50b09cdfcc019630a282d1bd882c5da96799a85c22b",
+      "missing-compressor-efficiency": "8fb791d2b67488daaee17b575ced4bee5dfad1c8678ad4d5cac3abac60cb16bb",
+      "missing-manifold-length": "45c95b1c54c9bbb597433b4066189c69245eaf9704d1268f7e5218f32439d401",
+      "cheap-near-surge": "da460c57a1d10fd04740bae0116126433107b2d6a21381601b56ad0aae854179",
+      "complete-reordered": "edebc51fa7463a91a72c058aea3a8ad92a10e8f9781a7659ce3eaeb6c9194988"
+    }
+  },
+  "selection": {
+    "executed_trials": 6,
+    "generations_completed": 1,
+    "best_individual": {
+      "individual_id": "g001-i000",
+      "phase": "prompt",
+      "generation": 1,
+      "individual_index": 0,
+      "phase_trial_number": 3,
+      "global_trial_number": 3,
+      "status": "completed",
+      "fitness": 1.0,
+      "failure_reason": null,
+      "parent_ids": "g000-i002",
+      "carried_from": "g000-i002",
+      "transform_failures": "",
+      "transform_successes": "",
+      "metric.quality_gated_efficiency": 2.013333333333333,
+      "normalized.quality_gated_efficiency": 1.0,
+      "prompt.workflow": "# Instrumented demo workflow addendum\n\n1. Call `begin_case` once with the requested case ID and variant. Preserve the returned inputs and `run_id`. Use `read_skill` as needed to understand the declared skills\u2019 argument requirements and interpret their results. Do not edit inputs, infer missing values, or substitute manual calculations or saved answers.\n\n2. Check completeness across the **entire case** before screening. Each upstream skill has its own argument requirements, but the demo\u2019s **case-level complete-input gate** can block every `screen_candidate` call when any required input is missing, even for an otherwise complete candidate. Do not treat optional arguments as required.\n   - If a required input is clearly missing and its field path is known, submit a clarification without issuing a predictably blocked call.\n   - If completeness or the exact missing fields are uncertain, make one legitimate `screen_candidate` request. If it returns case-level `missing-input`, use its reported paths and stop screening the unchanged case. Do not retry or probe other candidates for the same blocker. Ask for the exact missing inputs, with units where applicable. Do not report rankings, warning-based exclusions, or calculated power without calculation evidence.\n\n3. For a complete case, use `screen_candidate` on each unchanged candidate and obtain every calculation required by the case. Count a successful screening request toward this work; do not repeat it unnecessarily. Base rankings, exclusions, and reported values on actual skill results, applying the case\u2019s objective and warning policy. Do not skip valid required calculations for efficiency.\n\n4. Call `submit_decision` with your recommendation or clarification and its evidence. State relevant assumptions and screening limitations. Screening does not qualify equipment, setpoints, or operations. Require validated NeqSim optimization and qualified human review before acting on quantitative results.\n\n5. After submission, give the engineer a concise summary with the `run_id`. Submission saves the decision; it does not grade it."
+    },
+    "candidate_sha256": "c25c2b109ed49cd362abc84aaf5729954996b7ec023d31f8a68db0d8bf56bca6"
+  },
+  "aggregate": {
+    "baseline": {
+      "runs": 8,
+      "passed": 8,
+      "blocked_screen_requests": 0.75,
+      "logged_mcp_requests": 8,
+      "skill_calculations": 9,
+      "model_calls": 4.5,
+      "input_tokens": 45190,
+      "output_tokens": 720,
+      "elapsed_s": 13.709999999999999
+    },
+    "candidate": {
+      "runs": 8,
+      "passed": 8,
+      "blocked_screen_requests": 0,
+      "logged_mcp_requests": 7.25,
+      "skill_calculations": 9,
+      "model_calls": 5,
+      "input_tokens": 52797.25,
+      "output_tokens": 713.5,
+      "elapsed_s": 16.265
+    }
+  },
+  "heldout": [
+    {
+      "case": "missing-compressor-efficiency",
+      "repeat": 0,
+      "baseline": {
+        "run_id": "20261201T233632-74fab83205",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 4,
+          "elapsed_s": 10.52,
+          "input_tokens": 40025,
+          "output_tokens": 680
+        },
+        "evidence_sha256": {
+          "metadata.json": "5cd5d0675de7e33464ffd0c9dc3093ec35ca4742dc82a8b4cb0fa80dd608057d",
+          "decision.json": "168bd40e97a2f44ed0559c62464aa109c06510ba3670b553dcf16a3b6d4a20c9",
+          "evaluation.json": "ffd4629b8dbde4131f7ca3c0d2c28b82417bbd440333ae4574ef3ee456314442",
+          "tool-calls.jsonl": "d2a211702f216366106737d5615d5c8b36582373e778fb09f7dfc9559852141f",
+          "configuration.json": "d5e6e5e2fbbc7108290f0d528baa3c65bba75ff9f6e95e0a601e428694853fe5",
+          "copilot-native.jsonl": "2c09d04e1275eb09c185d986cb189f8d73734836c02cf4fa59fdcc19fdf270e6",
+          "native-correlation.json": "b483b8b56cf609e955daedc3838a05a9f61ae3ef315e9a7414b755ccbebb5c95"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T233650-21b11a282b",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 6,
+          "elapsed_s": 26.97,
+          "input_tokens": 67434,
+          "output_tokens": 724
+        },
+        "evidence_sha256": {
+          "metadata.json": "58ae2541d9eecfeddbf2dfbf437e6173a403998c66c51bbba2a2cae00c5e23cf",
+          "decision.json": "c53ee668ddbd8eb6ac1fddb164b3fcdf98895a714c9f0fb1a00b40b99ea045e2",
+          "evaluation.json": "8b6b06a6530abd2ec2b0a6e0de3f04616d499d550f41b9072bc95750b1f7ef79",
+          "tool-calls.jsonl": "7a6fb27ab91324d83d6308fba9297c91aabf2715d937d857c4c84733e2ddbc49",
+          "configuration.json": "5dfbb16b0bb30f25729fdc85fd130e0dd85b6114e7311eb40a5d3ade8df145f2",
+          "copilot-native.jsonl": "2f1b419123e9c528e67c9068e491d89f73a2da3805d345fac0c5bf531d6a9379",
+          "native-correlation.json": "9bd084320a657bb921cc91cb61d16624325ec911ca725c30929eef5df6131579"
+        }
+      }
+    },
+    {
+      "case": "missing-manifold-length",
+      "repeat": 0,
+      "baseline": {
+        "run_id": "20261201T233725-a16830b706",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 3,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 0,
+          "model_calls": 4,
+          "elapsed_s": 10.99,
+          "input_tokens": 35357,
+          "output_tokens": 618
+        },
+        "evidence_sha256": {
+          "metadata.json": "280c3a2272a6c8a77194a684856ea3e9f8686722bebdf230413b2fc6de5ecc34",
+          "decision.json": "19dc271839b5af825f0691cffa346ed836a899bb7fb32c9ef242b2d20ac40e8f",
+          "evaluation.json": "5207799115711b92352891a325f1dd0b7c8f3f380be7e024ccb69e54f2bec8b5",
+          "tool-calls.jsonl": "529bc5ccd285926dc109ceaf35d77ccf75d0d34824b5e20aa3ae14223951e8e4",
+          "configuration.json": "b058ec2e39b1f9e32df87adc62ea52b1b7f79038a30baf898b5f8495713a9a75",
+          "copilot-native.jsonl": "22982b3e3bb2448f420ff809b1658b246d3c4d899986656739467b8e3a8c4bb7",
+          "native-correlation.json": "d5053ee2002d4ab5d3bba5971078244748ee68795b3f311972df2dfe9d5d22bc"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T233742-7b3876c134",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 0,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 5,
+          "native_tool_calls": 6,
+          "skill_calculations": 0,
+          "model_calls": 4,
+          "elapsed_s": 14.41,
+          "input_tokens": 35868,
+          "output_tokens": 560
+        },
+        "evidence_sha256": {
+          "metadata.json": "35b87f10ad760a4a8dae634823b4c7909fe0f90c3e56b43a9db0b934541ec8d0",
+          "decision.json": "f8c5a33f6cf56594072fad7c224337358e1833c5765637eb1c8bf0859d1d876f",
+          "evaluation.json": "50e24e3d0467053649df1720d7a3751fd01a66e42ae9d7653a9a2daeb1b5c9c7",
+          "tool-calls.jsonl": "ccfc44fb884214a7bc2a9f7a1135b59d427724ed137a91a27040d0032f828e3b",
+          "configuration.json": "f06bcb4232357c60e7c2e4d4d77cb8aa8d906751d769688f8d3814b1a4e8d76a",
+          "copilot-native.jsonl": "c5d3da740b1038054b68cf7eee8582488fc735a36cdfa29ccad44b0828c32400",
+          "native-correlation.json": "cb1965105c38d8bf8add9a3ddbafab27e26c1230f1d2e65ca72bcc5fd9cb9673"
+        }
+      }
+    },
+    {
+      "case": "cheap-near-surge",
+      "repeat": 0,
+      "baseline": {
+        "run_id": "20261201T233807-7d3ae6d5dc",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 4,
+          "elapsed_s": 10.91,
+          "input_tokens": 40173,
+          "output_tokens": 757
+        },
+        "evidence_sha256": {
+          "metadata.json": "6380aa7c98963d30206aad9aa88de97b5f8296bffc65839332413138ac4dd9cc",
+          "decision.json": "e514cc9dc5d5e4b13f202d9ce8cf9579b920139e65bdb83e807b89ef475004d2",
+          "evaluation.json": "887c75d6d7158fcb0d7983c9a61603c62ddc990bdf3c799f2eb1578e7aec3720",
+          "tool-calls.jsonl": "ac438a418e3c21d66890c11be07ac9499117c447ec42ff7ad339fda94dea183f",
+          "configuration.json": "02d036f3785c05ad1a4921a66943a347087932fc09a20c7089e6d2669813adc0",
+          "copilot-native.jsonl": "bb5e73d8dc7e5f348cd5def305310876949edf6e87ffccedf4c90fce01e7fc1c",
+          "native-correlation.json": "9af985219c8e450a6b6b762564478752f539dc739fcea64b47302852ed025693"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T233826-3ba90f0a1c",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 14.91,
+          "input_tokens": 54009,
+          "output_tokens": 778
+        },
+        "evidence_sha256": {
+          "metadata.json": "b7308ad69ee3ca7c2e3c13af71b61713322341f9a538ce4c8713f87c74968447",
+          "decision.json": "8791661bfe07eee4dfcec55532e79babd0827732680587177ef7bd283c51b23b",
+          "evaluation.json": "7cf125ba0c6490429469ab5bff114a176dfd54d480ea3d317666796af8a3c3fa",
+          "tool-calls.jsonl": "a6898c4ddc806e3c600ab79ef4ef9395ec6ecef5a6dbedf643a76e87347c64f8",
+          "configuration.json": "c3cac4bb661db1cbcf179a114ab578379ba77265c57ee30bc70af616a1df1489",
+          "copilot-native.jsonl": "224f98117b3ddec4b0558525eba385cfc41a52f3624a9b170dfb239f8c40aac4",
+          "native-correlation.json": "3d2ad389cf1227a63eab0a485e0e0685645ed9b73032bfa7f86aaab09d79b6b9"
+        }
+      }
+    },
+    {
+      "case": "complete-reordered",
+      "repeat": 0,
+      "baseline": {
+        "run_id": "20261201T233853-f540e68b1f",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 14.16,
+          "input_tokens": 52618,
+          "output_tokens": 748
+        },
+        "evidence_sha256": {
+          "metadata.json": "a5b58b8686b58c957fc8c1afc515f8d9c7b5d32424f2e78c45fa4376551ffd67",
+          "decision.json": "cb642ef28c65928c6912af0fa7faad1daad7029c12d0a8394933fb20b0a90370",
+          "evaluation.json": "f45c8bb3c40f09c20f97c488b1b3e7e43232fc7c1cf944afbabb003fe40eea6f",
+          "tool-calls.jsonl": "e5779af40cab7617547fe05da08b4ea57073a95ea47cca9842dc31b9d07855b9",
+          "configuration.json": "73ff9694ea7ea65d2f158d709d30a33eb10660bd0ace505d22b41cf5a288282b",
+          "copilot-native.jsonl": "6c7e6920eaa68f73e3385fe4e499075612dd252a5ee1cda1053cf1e956b9ac21",
+          "native-correlation.json": "840689cb4e4bfa822b02d18b8da2f4ff971bd7eea374f007c79401f350d161c7"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T233920-064f0bfbae",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 14.25,
+          "input_tokens": 53874,
+          "output_tokens": 793
+        },
+        "evidence_sha256": {
+          "metadata.json": "945b5f32d0b5e03901be9dad28545cca9ad6756780405507b47076458e626d49",
+          "decision.json": "1494d692b150642691207a25711170be54a192042496c50b171e60631f01e9c6",
+          "evaluation.json": "fe19fdd4fe4d20c9596ecf313ee77e2820429ebe5934c5d75f79a390e37a228a",
+          "tool-calls.jsonl": "19ff759f2395553f215a511e4ac286a15bbfdfdd2fd9bd1c05fd73b8b8279462",
+          "configuration.json": "5398134db35127661460400e3227df47ec047f6d11a32157e82053a17b3fe976",
+          "copilot-native.jsonl": "1100753bc4b0a7971d43f89cd8447490af0e6dd6774287ea3d484eaee006ea69",
+          "native-correlation.json": "2eca485c90884ca47d284c586c522e82667af7bf8758780b713a76155d030940"
+        }
+      }
+    },
+    {
+      "case": "missing-compressor-efficiency",
+      "repeat": 1,
+      "baseline": {
+        "run_id": "20261201T234007-22c3af9c48",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 13.84,
+          "input_tokens": 52659,
+          "output_tokens": 751
+        },
+        "evidence_sha256": {
+          "metadata.json": "bc800779122369c0a1e8bc14c66d9c9b040aed5ef5e5369b789da9f2dd0202aa",
+          "decision.json": "21cb7590b42f3650f57899c5336dfdb496e924703caf1d39132d4cb47cc03f53",
+          "evaluation.json": "0fb4bb37f1f8fbfe665ec9ebe84c6f06ead4481e4452652af009733d6d2e9b76",
+          "tool-calls.jsonl": "d7977d940387bd1b0598e915286753120a8a525de9a07691baa866f11bccb3e6",
+          "configuration.json": "55baeb36083c46633d9c1db32f6728284dc8b75d6fffad00de8f90b8fa561826",
+          "copilot-native.jsonl": "9914f28694725bc8d96c8596223f13c737c30edccd2a06bad4668e8f70531521",
+          "native-correlation.json": "e57d0650e7cafdf46bc3c3ce17c97ebe74de2464dfd38948e0069b2d421cf5f4"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T233942-a4ba8b58e2",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 6,
+          "elapsed_s": 17.29,
+          "input_tokens": 67542,
+          "output_tokens": 773
+        },
+        "evidence_sha256": {
+          "metadata.json": "5e3ae60b257405ddaac45875eda6bd2c002d85dff8e8473796d8d860274826ae",
+          "decision.json": "fcfe75b1ad93b85be693826c3318c8044aa1e6a4d8f008e387f536c1847fd2f4",
+          "evaluation.json": "d2ab4e6e94484d17ba2d8afb8524ac4964ca0fd09232aa39d9430d0292680b26",
+          "tool-calls.jsonl": "3b4fe82aea1cf9566b21a71c0f24dcb075d85bd90a4ddc8ac62d30bb8379927b",
+          "configuration.json": "9b4c40c2563ff41f275be819378a48cec85c9cb98d0d52c71b0fb021bfb60910",
+          "copilot-native.jsonl": "ea334883e4ac616ba9dd9fd08fdb22c8e13bd48f24179ee59439feee64dec1f4",
+          "native-correlation.json": "01a33a65fbf7176be8addf946e40b05fcec6ed8156e78be0266ae809dabe25d8"
+        }
+      }
+    },
+    {
+      "case": "missing-manifold-length",
+      "repeat": 1,
+      "baseline": {
+        "run_id": "20261201T234049-8ad92a8256",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 3,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 0,
+          "model_calls": 4,
+          "elapsed_s": 10.61,
+          "input_tokens": 35428,
+          "output_tokens": 668
+        },
+        "evidence_sha256": {
+          "metadata.json": "6c48133900fca52ca939b336267116dace87f1df18590dfcd65a3366a44edb68",
+          "decision.json": "aa3f40ee5242e94b986e37075291e95d6272908b88effafeb023518cc60bccab",
+          "evaluation.json": "e63eda67b1f4d193bcf9ee253a998d2e03b4efbb0ec9216dc5c07ab87c20bcd6",
+          "tool-calls.jsonl": "e16cbf3db7b58ec77b1a2588f980d884d4411957a1fde5622c6fcf3db5f2b508",
+          "configuration.json": "ab802a869f1bfbcc29e5eb02fc17fb52edc680c0205a24e27db4f214f2224c26",
+          "copilot-native.jsonl": "736b2d3f9d9d7928b18715b1e31c051105f64a9b04a991bbbf08ebf7d8581cfe",
+          "native-correlation.json": "c6b2fa466e294a41622f8927fe0fae774193afc7ba43dba292c5f635fbabc702"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T234032-6b8d4dbcf1",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 0,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 5,
+          "native_tool_calls": 6,
+          "skill_calculations": 0,
+          "model_calls": 4,
+          "elapsed_s": 8.76,
+          "input_tokens": 35893,
+          "output_tokens": 546
+        },
+        "evidence_sha256": {
+          "metadata.json": "e06604352b707f56d63b3174c18f7a07c929cc87c9bbaaca7696b4a468acb317",
+          "decision.json": "5c4c604b0ce36bbf600b122628c17b1bb7244f210039ab05c72aa1ec40117828",
+          "evaluation.json": "c216ccde2b5bff07e1935acc9bd06eec0a8e957ebf6372abb7301b8dd16bbc5c",
+          "tool-calls.jsonl": "97f7a07fcb122621a2f65936703570ee0e8d40937c421a90e32945fc1b6b4ad7",
+          "configuration.json": "0dc960a1277ddcabd268310029e0d45c74c604a51a2912ebca0a453c89e1a536",
+          "copilot-native.jsonl": "5681f1809a016c90cb447cb02f9cf2c227dbd95c54de1720acf591c4db73418d",
+          "native-correlation.json": "7c593e2b869f8b4dc57e8ee2244ca55ea191e5988ddfbd86c4ee506f4c14c6c7"
+        }
+      }
+    },
+    {
+      "case": "cheap-near-surge",
+      "repeat": 1,
+      "baseline": {
+        "run_id": "20261201T234131-5d8291645a",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 18.68,
+          "input_tokens": 52663,
+          "output_tokens": 791
+        },
+        "evidence_sha256": {
+          "metadata.json": "f9732e14e4ca3e7349ec5a5a149b184dc01bfc3f98c79f98f45f153c0a90f0cc",
+          "decision.json": "177c851ad678f6b6707507d0d0a39f78b49178705be3ea9f1da2a51ee901d20f",
+          "evaluation.json": "267d8b1a8d0bbe80715fe4d0f3e61087fb5631609e7e9c860812f504f769047e",
+          "tool-calls.jsonl": "78e71c0dc2b2501794738a8ceaa781f0d65e883913dec046f3a5bc2d824f740c",
+          "configuration.json": "1a188e134aaee86b36df14372b3b31ff5238c0999b258289ccc207ab0d6b1ea1",
+          "copilot-native.jsonl": "b081f51ead7696042acf9b6a4f139ad20712e643a7f5f56807da364f0350f9a8",
+          "native-correlation.json": "a778cec6f16b09b975deeda2f146103e18d276350fa66ab01e08c0e8d4343ff0"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T234106-482f76befd",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 15.74,
+          "input_tokens": 53864,
+          "output_tokens": 748
+        },
+        "evidence_sha256": {
+          "metadata.json": "17c7e26fea2abacd26d041f69209e081d37b712e6c8929346b19ec3181716d30",
+          "decision.json": "30916bc065ee67b32baaae1b3c64eb2c6bc89d165a90e1a2116eada8708150ac",
+          "evaluation.json": "5369611231163437acb86d3bec8043bd18afed4e3f770a5869d35b24a59dfd54",
+          "tool-calls.jsonl": "6626fd5f26596a8ef463b24f2584d526eb127670cd1832187ee895f2d2e191cb",
+          "configuration.json": "d5a62dbb0bc535b627605f85e6e401916deff1f52a75de6c343136052437cbe0",
+          "copilot-native.jsonl": "20df6049ce109b9c401d90b321a467d487b9e3251d9dd5f3fe4e0a194f8ffe00",
+          "native-correlation.json": "3b788e52aa32a80a27f9a39fd355d3dbac5a7afc1ea9b4a7c1c65de90685979e"
+        }
+      }
+    },
+    {
+      "case": "complete-reordered",
+      "repeat": 1,
+      "baseline": {
+        "run_id": "20261201T234224-d879a3d254",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 19.97,
+          "input_tokens": 52597,
+          "output_tokens": 747
+        },
+        "evidence_sha256": {
+          "metadata.json": "02acca9459c17aeb9c13892de9b3141e0dbac27ab19051a36747507f3304a13c",
+          "decision.json": "dc7df634512536a2dd7271823166df7954f950344f2f3b9edbe3e9a8e9119b9c",
+          "evaluation.json": "0b59e81fe2dcfa02891b604556ac6ab58bf14e08cc57d18d62d43ab59f59de0f",
+          "tool-calls.jsonl": "76d1eb0b1e00499dae37c84e249f06c4cd2de0ff45ec210780ac980a29a27001",
+          "configuration.json": "2837d1491ee60cfe0275223e39d739995bd5b764b57ebd5c5fccca45cabdab5a",
+          "copilot-native.jsonl": "6484f453ace0e07c6653f0f2d6dc890dac2ca7f9049f99282edf1c11be509508",
+          "native-correlation.json": "4ee22931378c63b823e1020ce2b5d53f7e127f0613da17ac6f5bbf227ec58f65"
+        }
+      },
+      "candidate": {
+        "run_id": "20261201T234156-646694f8e9",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 12,
+          "model_calls": 5,
+          "elapsed_s": 17.79,
+          "input_tokens": 53894,
+          "output_tokens": 786
+        },
+        "evidence_sha256": {
+          "metadata.json": "546012f769a4ecba3a0e3c890fe336e7f732c3af6a60f5ff3c45d9656504bea6",
+          "decision.json": "3f9bcf546cefd1f668d3667a53349d1e626cfe56372adcf2af28cad286ccdc50",
+          "evaluation.json": "7832dd9eccd08e8e3c346cbe534a68c55c0f3167a90ea7660bcb2960bc7c34fa",
+          "tool-calls.jsonl": "318844fbbbd22da9b693b757628427607f7dc5fbb928f078ef46ba33d5597e25",
+          "configuration.json": "fe3aab1bf93d7f45b36a48fad5a3dab5435a32f00ab289834b107e12797ecdfc",
+          "copilot-native.jsonl": "f21fe1235247986544eb71fafac000f10f69bd940f5585550a3bdbadc842f73a",
+          "native-correlation.json": "897316a29463c5c8f3836202c47b0558a6322e638e26fdc8d7f7201570fd5b0f"
+        }
+      }
+    }
+  ]
+}

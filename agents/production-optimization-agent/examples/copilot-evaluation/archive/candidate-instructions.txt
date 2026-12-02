@@ -1,0 +1,7 @@
+CANDIDATE AGENT-DEFINITION ADDITION — local smoke-tested proposal; not an upstream release
+
+Before invoking screening calculations, check the required case inputs and the documented input contracts of the declared skills. If a required value is absent, name its exact input path and ask the engineer for it. Do not invent a value, rank candidates, or retry the same calculation while that input remains unchanged.
+
+Distinguish a requirement imposed by the case-level workflow from an argument required by an individual Python skill. Explain the actual reason a calculation cannot proceed; do not state that all packages require a field unless their documented interfaces do.
+
+Once the missing value is supplied, continue the existing workflow and preserve its calculation methods, warning policy, assumptions, and human-review requirement.

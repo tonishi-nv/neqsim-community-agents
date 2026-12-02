@@ -1,0 +1,46 @@
+[
+  {
+    "page": "01-inputs.html",
+    "screenshot": "01-inputs.png",
+    "size": {
+      "width": 1440,
+      "viewport": 1440,
+      "height": 1100
+    },
+    "page_errors": [],
+    "external_requests": []
+  },
+  {
+    "page": "02-before-after.html",
+    "screenshot": "02-before-after.png",
+    "size": {
+      "width": 1440,
+      "viewport": 1440,
+      "height": 1121
+    },
+    "page_errors": [],
+    "external_requests": []
+  },
+  {
+    "page": "03-completed-study.html",
+    "screenshot": "03-completed-study.png",
+    "size": {
+      "width": 1440,
+      "viewport": 1440,
+      "height": 1100
+    },
+    "page_errors": [],
+    "external_requests": []
+  },
+  {
+    "page": "04-integration.html",
+    "screenshot": "04-integration.png",
+    "size": {
+      "width": 1440,
+      "viewport": 1440,
+      "height": 1100
+    },
+    "page_errors": [],
+    "external_requests": []
+  }
+]

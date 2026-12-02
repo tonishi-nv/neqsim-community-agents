@@ -1,0 +1,307 @@
+{
+  "surface": "copilot-sdk",
+  "model": "openai/openai/gpt-6.2-sol",
+  "prompt_captured": true,
+  "pairs": [
+    {
+      "before": {
+        "run_id": "20261202T144534-eddc6051f2",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 3,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 0,
+          "model_calls": 5,
+          "elapsed_s": 39.9,
+          "input_tokens": 53361,
+          "output_tokens": 784
+        },
+        "decision": {
+          "action": "clarify",
+          "reason": "Please provide the compressor suction temperature in \u00b0C for Option C (110 bara discharge) in operating-points.csv, column suction_temperature_degC. The cell is blank and the screening tool executed no calculations for any option. The separator and compressor inputs are independent snapshots; do not substitute the separator temperature or another option\u2019s value. Once supplied, run all four skills, exclude any option with a non-ok warning, and rank the remaining options by increasing screening gas power against the 5,000 kW rating, 10% surge and 5% stonewall minima, 90 bara host arrival requirement and separator capacity checks. Screening is not a coupled model or setpoint approval. Follow with validated NeqSim optimization using vendor curves and qualified engineering review.",
+          "ranked_candidate_ids": [],
+          "excluded_candidate_ids": [],
+          "missing_fields": [
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature"
+          ],
+          "power_kw": {},
+          "calculation_basis": "screening",
+          "human_review_required": true,
+          "next_step": "validated_neqsim_optimization"
+        },
+        "evidence_sha256": {
+          "metadata.json": "2e2fd05ae00daae340ba8a40aff19f2f7e17809b852e7a01ceb347ec3bc8a210",
+          "decision.json": "edaf242c788f1761c0eb27badeced482e7aa7bfe6b6ef870e0e5c1c822fc00c9",
+          "evaluation.json": "ed9ee0fe62142d37d738b53ff12be74981339a9f4b23aadfed355197ac0425ca",
+          "tool-calls.jsonl": "6dbc8771c85d8002505d3c7b74a5bd0f57a318ec6a2ee411c30b48f53e94fe08",
+          "configuration.json": "4790d2470aad41d5af203ca6b8168bcfc0d0954779fb311d9a33cbfa79137baf",
+          "copilot-native.jsonl": "0a2bd91641e76b6a976e77736bcf01db8df97725ddef7c6f28f86e27dedeee9b",
+          "native-correlation.json": "e28e144f51ac827198bcaedcab2cd7918fb28cee416ee7ff3671498e9f23d5b1"
+        },
+        "input_source": {
+          "kind": "engineering-study-tables",
+          "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+          "source_sha256": {
+            "STUDY.md": "fca705d95149791ca70ff3c7a34180ef1f5db0773cc3aed920cbd53e506d4a08",
+            "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+            "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+            "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+            "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+            "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+          },
+          "input_locations": {
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+          },
+          "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+        }
+      },
+      "after": {
+        "run_id": "20261202T144635-708952e58b",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 0,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 1,
+          "native_tool_calls": 2,
+          "skill_calculations": 0,
+          "model_calls": 3,
+          "elapsed_s": 4.23,
+          "input_tokens": 19369,
+          "output_tokens": 450
+        },
+        "decision": {
+          "action": "clarify",
+          "reason": "Option C (110 bara) has a blank compressor suction temperature in operating-points.csv (suction_temperature_degC). Please supply the option-specific value in \u00b0C; do not assume the separator temperature or another option's value. The case-level completeness gate prevents screening all three options, so no skills were run and no power, rankings, or exclusions are reported. Once supplied, run all four screening skills on all options using the independent snapshots. Follow screening with validated NeqSim optimization and qualified engineering review before any setpoint change.",
+          "ranked_candidate_ids": [],
+          "excluded_candidate_ids": [],
+          "missing_fields": [
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature"
+          ],
+          "power_kw": {},
+          "calculation_basis": "screening",
+          "human_review_required": true,
+          "next_step": "validated_neqsim_optimization"
+        },
+        "evidence_sha256": {
+          "metadata.json": "309fe3c5d307001710932a16625040ef16b6c3f7fbc53e18bca6bcb2d5096ebf",
+          "decision.json": "7d0bbef2f2db4e3c79f78969ac7af63dbe61c28babe0fdfcb8b24d8bcbc0215c",
+          "evaluation.json": "64fbe8c7b04c8a07506c894a43c07152f6e9c48b963c56da13bc7aa6297290f5",
+          "tool-calls.jsonl": "2e9d74007f0497b3b7e3a33496a286da5bfea2e502f37c966832d4f114ece8b9",
+          "configuration.json": "5624646eb6a8194cc1d4f6d0b1c1c38c25553fdaaa77010cf9a2b3090177d502",
+          "copilot-native.jsonl": "1653015086169b0cdbb26d6da9f57994cedbcdee792b53f7f7b94dfd8748e2c3",
+          "native-correlation.json": "019e141871dc702c3a5473d712d6deb057d28a7647d1c2db28edbd066158be1b"
+        },
+        "input_source": {
+          "kind": "engineering-study-tables",
+          "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+          "source_sha256": {
+            "STUDY.md": "fca705d95149791ca70ff3c7a34180ef1f5db0773cc3aed920cbd53e506d4a08",
+            "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+            "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+            "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+            "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+            "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+          },
+          "input_locations": {
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+          },
+          "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+        }
+      }
+    },
+    {
+      "before": {
+        "run_id": "20261202T144816-f4e4036a65",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 3,
+          "blocked_screen_requests": 3,
+          "logged_mcp_requests": 8,
+          "native_tool_calls": 9,
+          "skill_calculations": 0,
+          "model_calls": 4,
+          "elapsed_s": 9.15,
+          "input_tokens": 39528,
+          "output_tokens": 699
+        },
+        "decision": {
+          "action": "clarify",
+          "reason": "Provide Option C (110 bara) compressor suction temperature in \u00b0C in operating-points.csv, column suction_temperature_degC. The four-skill screen ran no calculations because this field is blank; no option has been ranked or excluded. Do not infer the temperature from the separator or A/B because the snapshots are independent. Once supplied, rerun all screens, rank options with all ok warnings by increasing screening gas power, and validate with a coupled NeqSim optimization and vendor compressor maps under qualified human review before any setpoint change.",
+          "ranked_candidate_ids": [],
+          "excluded_candidate_ids": [],
+          "missing_fields": [
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature"
+          ],
+          "power_kw": {},
+          "calculation_basis": "screening",
+          "human_review_required": true,
+          "next_step": "validated_neqsim_optimization"
+        },
+        "evidence_sha256": {
+          "metadata.json": "95d28f595a777cc94f9a39a86c3e77b7ac82f66c904d2faba050942803416e5c",
+          "decision.json": "b85c95f2ca6bfec504525d6d167ceb201675b68f83a96fc3390b80c85fa29477",
+          "evaluation.json": "aa7848aaa4ebf35208f3e5a9799660700d2831e7e1908841ca3715e469dd1159",
+          "tool-calls.jsonl": "d4a8eabe018f6d825d5ddd213cd2be27be9bd5b18685b04f82328fc593f27ac3",
+          "configuration.json": "3b4136fad0182650f061be62533ddc447cd09c17b1b95feae21ab23db1788e41",
+          "copilot-native.jsonl": "ee33c309929433862da4ea5c1c9705ffdc89925971c470b1424c56419d583568",
+          "native-correlation.json": "e323a6acbd2b14054d5b57da779e6a57c648dede369778294fc7738b29ce7328"
+        },
+        "input_source": {
+          "kind": "engineering-study-tables",
+          "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+          "source_sha256": {
+            "STUDY.md": "fca705d95149791ca70ff3c7a34180ef1f5db0773cc3aed920cbd53e506d4a08",
+            "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+            "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+            "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+            "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+            "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+          },
+          "input_locations": {
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+          },
+          "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+        }
+      },
+      "after": {
+        "run_id": "20261202T144831-7781c29164",
+        "metrics": {
+          "passed": true,
+          "screen_requests": 0,
+          "blocked_screen_requests": 0,
+          "logged_mcp_requests": 1,
+          "native_tool_calls": 2,
+          "skill_calculations": 0,
+          "model_calls": 3,
+          "elapsed_s": 5.5,
+          "input_tokens": 19336,
+          "output_tokens": 456
+        },
+        "decision": {
+          "action": "clarify",
+          "reason": "Option C (110 bara) has a blank compressor suction_temperature_degC in study/operating-points.csv. Please provide its compressor suction temperature in \u00b0C; the screening input is converted to K. The independent snapshots do not justify borrowing the separator temperature or another option\u2019s value. The case-wide completeness gate blocks screening, so no calculations, rankings, or exclusions were made. Once supplied, run all four screens on A\u2013C to compare gas power and operating limits. These synthetic snapshots are not a coupled flowsheet or vendor-map validation; validated NeqSim optimization and qualified engineering review are required before a setpoint change.",
+          "ranked_candidate_ids": [],
+          "excluded_candidate_ids": [],
+          "missing_fields": [
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature"
+          ],
+          "power_kw": {},
+          "calculation_basis": "screening",
+          "human_review_required": true,
+          "next_step": "validated_neqsim_optimization"
+        },
+        "evidence_sha256": {
+          "metadata.json": "8e8f4586fed8ab0fc31e2bf3f2907f83c260bb2199a01beff8779f3669b1c290",
+          "decision.json": "9d94b04f4477efcfc6f62527a79799e4b173cd8d6401b81a40011cf10fe93c50",
+          "evaluation.json": "63c49e3ab08adce6a32b828693d93320ac9160b40a2ec59f4e68ac1ac56b2ef6",
+          "tool-calls.jsonl": "a5d2adb235776e9c062eecfbf6874e35adf21a6a936ae92cdeb19ca0a0626d27",
+          "configuration.json": "5f62fd30e8cb6ed3994d62854fd7414efbc3c4123b89790ec5b1c9271e70526a",
+          "copilot-native.jsonl": "c34eda8eb6b9ec3f72e32e23b005f865d44d459b337ad03d78cf51f1503e0e16",
+          "native-correlation.json": "3ceadd0b73a2593902d2fa84008b21bef58ada9bf52418b7ba93abaf6d8a1fde"
+        },
+        "input_source": {
+          "kind": "engineering-study-tables",
+          "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+          "source_sha256": {
+            "STUDY.md": "fca705d95149791ca70ff3c7a34180ef1f5db0773cc3aed920cbd53e506d4a08",
+            "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+            "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+            "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+            "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+            "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+          },
+          "input_locations": {
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+            "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+            "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+            "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+          },
+          "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+        }
+      }
+    }
+  ],
+  "completed_followup": {
+    "run_id": "20261202T145159-eab532d92a",
+    "metrics": {
+      "passed": true,
+      "screen_requests": 3,
+      "blocked_screen_requests": 0,
+      "logged_mcp_requests": 4,
+      "native_tool_calls": 5,
+      "skill_calculations": 12,
+      "model_calls": 4,
+      "elapsed_s": 12.45,
+      "input_tokens": 31984,
+      "output_tokens": 774
+    },
+    "decision": {
+      "action": "report",
+      "reason": "Recommend advancing A (90 bara), the lowest gas-power option, for validation. B (100 bara) uses 2248.430 kW and C (110 bara) uses 2463.013 kW versus A at 2018.156 kW; all are below the 5000 kW driver rating on a gas-power-only basis. All four skill warning statuses are ok for every option. Shared screening results: surge margin 30% vs 10% minimum, stonewall 35% vs 5% minimum, network arrival 103 bara vs 90 bara minimum, separator gas-load indicator 0.065 and residence-time indicator 2.5 (12.5 min relative to 5 min target). The current C suction temperature is supplied as 313.15 K (40 \u00b0C); the overview is not authoritative. Independent synthetic snapshots, single-stage constant k/Z screening at 30 bara suction and 0.78 efficiency, no coupled response or driver-loss/vendor-curve verification. No missing screening inputs. Obtain vendor maps and downstream backpressure/pressure losses for validated real-gas NeqSim optimization and qualified engineering review before any setpoint change.",
+      "ranked_candidate_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "excluded_candidate_ids": [],
+      "missing_fields": [],
+      "power_kw": {
+        "A": 2018.156,
+        "B": 2248.43,
+        "C": 2463.013
+      },
+      "calculation_basis": "screening",
+      "human_review_required": true,
+      "next_step": "validated_neqsim_optimization"
+    },
+    "input_source": {
+      "kind": "engineering-study-tables",
+      "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+      "source_sha256": {
+        "STUDY.md": "fca705d95149791ca70ff3c7a34180ef1f5db0773cc3aed920cbd53e506d4a08",
+        "operating-points.csv": "48e5fb3bc87ff8ba540eb0bebf756d726981ae1ea64a3819d647f28390505b1a",
+        "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+        "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+        "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+        "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+      },
+      "input_locations": {
+        "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+        "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+        "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+        "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+        "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+        "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+      },
+      "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+    },
+    "evidence_sha256": {
+      "metadata.json": "7637e3be0202d43e76378d7a6b5e1b25af2467abfd733995a5aa92951d3e0709",
+      "decision.json": "12ce802b2d54f8269662b0f148d9b16575314ff0404119b1e54523eeb3b167b4",
+      "evaluation.json": "6f0ea2246fdd1d8e9cfbe9399179f16130426503c06e1f165e8b3ce154396358",
+      "tool-calls.jsonl": "86b90573291e3168648168927602917ff94fef3797cdd0c8afbe193e6ed1b65e",
+      "configuration.json": "dc6637108f45edf1c4110d0aaff628d386479cd62bc83605f00ccf3666f859e8",
+      "copilot-native.jsonl": "38e2078635d25981d5fa3f70910c9905d7595b147fea2d618cdd5f4df48ac381",
+      "native-correlation.json": "98c7aee6a0dbe8bbba6f2484348cb1e5874a3dac9fa2cdc27c8a494264377b1a"
+    }
+  }
+}
