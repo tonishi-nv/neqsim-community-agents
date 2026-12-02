@@ -241,6 +241,9 @@ agent/model loop.
 
 ### NVIDIA components in this integration
 
+For diagrams, middleware examples, alternatives, and the limits of the demonstrated
+benefits, see [NeMo Relay explained](docs/relay-explained.md).
+
 | Component | What it contributes here | Documentation |
 |---|---|---|
 | **NeMo Relay** | Captures real tool inputs, outputs, and lifecycle events at the engineering boundary. | [Relay overview](https://docs.nvidia.com/nemo/relay/v0.9.4/about-nemo-relay/overview) |

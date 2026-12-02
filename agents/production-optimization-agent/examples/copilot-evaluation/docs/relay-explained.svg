@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="870" viewBox="0 0 1200 870" role="img" aria-labelledby="title desc">
+  <title id="title">Where Relay fits, and what execution middleware does</title>
+  <desc id="desc">Harnesses call a shared MCP service with Relay or ordinary OpenTelemetry instrumentation. Native harness telemetry and service telemetry can feed the same backend. Relay trajectories can feed an evaluation adapter. A separate illustrative flow shows middleware checking a request before a calculation, with an early return for missing input.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#52616b" stroke-width="1.5"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #20272b; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #52616b; }
+      .box { fill: white; stroke: #a9b3b9; stroke-width: 1.5; }
+      .green { fill: #f2f8e7; stroke: #76b900; stroke-width: 2; }
+      .line { fill: none; stroke: #52616b; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="870" fill="white"/>
+  <rect x="36" y="35" width="6" height="30" fill="#76b900"/>
+  <text x="58" y="59" class="heading">1. Instrumentation location determines what you see</text>
+  <text x="58" y="87" class="body">Possible architecture • the MCP service can be local or shared</text>
+
+  <rect x="45" y="135" width="235" height="135" rx="8" class="box"/>
+  <text x="64" y="168" class="label">Agent harness</text>
+  <text x="64" y="200" class="body">Copilot / Claude / Codex</text>
+  <text x="64" y="232" class="small">Model loop + tool requests</text>
+
+  <rect x="360" y="125" width="425" height="245" rx="8" class="green"/>
+  <text x="380" y="158" class="label">Engineering MCP service</text>
+  <rect x="380" y="181" width="385" height="76" rx="6" class="box"/>
+  <text x="398" y="209" class="body">Relay-managed calls</text>
+  <text x="398" y="236" class="body">or ordinary OTel instrumentation</text>
+  <path d="M573 257 V284" class="line"/>
+  <rect x="380" y="287" width="385" height="60" rx="6" class="box"/>
+  <text x="398" y="323" class="body">Actual community skill methods</text>
+  <path d="M280 219 H357" class="line"/>
+  <text x="296" y="205" class="small">MCP</text>
+
+  <rect x="870" y="135" width="285" height="135" rx="8" class="box"/>
+  <text x="890" y="168" class="label">Collector / backend</text>
+  <text x="890" y="200" class="body">Inspect traces and metrics</text>
+  <text x="890" y="232" class="small">Use an existing compatible stack</text>
+  <path d="M785 219 H867" class="line"/>
+  <text x="805" y="205" class="small">OTel</text>
+
+  <path d="M162 135 V108 H1012 V132" class="line" stroke-dasharray="6 4"/>
+  <rect x="800" y="93" width="282" height="22" fill="white"/>
+  <text x="808" y="109" class="small">Native harness telemetry, if configured</text>
+
+  <rect x="870" y="311" width="285" height="91" rx="8" class="box"/>
+  <text x="890" y="345" class="label">Evaluation adapter</text>
+  <text x="890" y="376" class="body">Helix + domain checks</text>
+  <path d="M785 349 H867" class="line"/>
+  <text x="803" y="322" class="small">Relay</text>
+  <text x="807" y="341" class="small">ATIF</text>
+
+  <text x="45" y="438" class="body">Tool-side recording does not automatically capture the full harness loop.</text>
+  <text x="45" y="465" class="body">Verify propagated trace IDs; otherwise label evidence as case/run matching.</text>
+
+  <line x1="45" y1="497" x2="1155" y2="497" stroke="#d8dee2"/>
+  <rect x="36" y="525" width="6" height="30" fill="#76b900"/>
+  <text x="58" y="550" class="heading">2. Middleware can change whether an operation runs</text>
+  <text x="58" y="579" class="body">Illustrative design • not the Relay policy implementation in this demo</text>
+
+  <rect x="45" y="620" width="155" height="74" rx="7" class="box"/>
+  <text x="65" y="650" class="label">Tool request</text>
+  <text x="65" y="676" class="small">Inputs + operation</text>
+  <path d="M200 657 H242" class="line"/>
+  <rect x="245" y="620" width="235" height="74" rx="7" class="green"/>
+  <text x="265" y="650" class="label">Before: check inputs</text>
+  <text x="265" y="676" class="small">Reusable middleware</text>
+  <path d="M480 657 H547" class="line"/>
+  <text x="489" y="642" class="small">Valid</text>
+  <rect x="550" y="620" width="180" height="74" rx="7" class="box"/>
+  <text x="570" y="650" class="label">Calculation</text>
+  <text x="570" y="676" class="small">Underlying tool</text>
+  <path d="M730 657 H772" class="line"/>
+  <rect x="775" y="620" width="210" height="74" rx="7" class="green"/>
+  <text x="795" y="650" class="label">After: handle result</text>
+  <text x="795" y="676" class="small">Reusable middleware</text>
+  <path d="M985 657 H1032" class="line"/>
+  <text x="1043" y="663" class="label">Response</text>
+
+  <path d="M362 694 V734" class="line"/>
+  <rect x="245" y="737" width="485" height="48" rx="7" class="box"/>
+  <text x="265" y="767" class="body">Missing input → return clarification; skip calculation</text>
+  <text x="45" y="830" class="body">In this demo, the input guard is ordinary Python. Relay records execution; Helix selects instruction changes.</text>
+</svg>
