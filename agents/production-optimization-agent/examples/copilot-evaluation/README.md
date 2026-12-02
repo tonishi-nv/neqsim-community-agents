@@ -245,6 +245,11 @@ For diagrams, middleware examples, alternatives, and the limits of the demonstra
 benefits, see [NeMo Relay explained](docs/relay-explained.md).
 For the LLM's role, genetic search, scoring, and how the selected prompt becomes a
 VS Code candidate agent, see [NeMo Helix explained](docs/helix-explained.md).
+For a slide-by-slide walkthrough using the recorded VS Code results, see the
+[presentation draft](presentation/DEMO-DRAFT.md). The updated
+[UI comparison](presentation/live-ui/comparison/COMPARISON.md) separates decision
+checks from strict field-reference compliance; its [interpretation](presentation/live-ui/README.md)
+explains why the original FAIL is not an engineering misunderstanding.
 
 | Component | What it contributes here | Documentation |
 |---|---|---|

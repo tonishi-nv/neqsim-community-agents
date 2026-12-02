@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-inputs.html",
+    "width": 1440,
+    "viewport": 1440,
+    "height": 1000,
+    "external_network": "blocked"
+  },
+  {
+    "file": "02-before-after.html",
+    "width": 1440,
+    "viewport": 1440,
+    "height": 1541,
+    "external_network": "blocked"
+  },
+  {
+    "file": "04-integration.html",
+    "width": 1440,
+    "viewport": 1440,
+    "height": 1102,
+    "external_network": "blocked"
+  }
+]

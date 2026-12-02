@@ -8,6 +8,11 @@ The study uses a brief and editable engineering tables, following the existing
 production-screening example. The demo tests orchestration of the four public
 screening skills. It does not perform a rigorous NeqSim plant optimization.
 
+For the slide-by-slide version with speaker notes and screenshot placeholders, use
+[the updated presentation draft](presentation/DEMO-DRAFT.md). The latest recorded
+VS Code pair is in [the live UI comparison](presentation/live-ui/comparison/COMPARISON.md);
+the older SDK rehearsals remain separate.
+
 ## Prepare before screen sharing
 
 Setup and integration instructions are in [README.md](README.md). If already
@@ -97,6 +102,14 @@ inputs, input guard and grader are unchanged. Both exports share the same study
 adapter. This is an agent-instruction improvement; it is not a physics improvement,
 model retraining, or a claim that the original Equinor package is defective.
 
+If asked “is this the system prompt?”, say: “We changed reusable custom-agent
+instructions. The export combines the canonical agent body, this workflow
+supplement, and the common study adapter. Copilot uses that guidance alongside its
+own harness instructions. We did not replace Copilot's complete system prompt or
+change the engineer's chat request.” The SDK runner explicitly appends the custom
+guidance to its foundation instructions. Exact UI message roles were not captured.
+See [VS Code custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents).
+
 Apply it with **Terminal → Run Task… → Copilot demo: 09 - Apply candidate
 instructions after evaluation**, or:
 
@@ -125,6 +138,48 @@ requests and blocked requests. A blocked request is not an executed calculation.
 Native model/token counts may be unavailable for UI runs unless native telemetry
 was captured; missing means “not captured”, not zero.
 
+The report now separates decision/workflow checks, the missing-field path
+contract, tool evidence, and the original strict verdict. It does not relax the
+grader or change optimizer fitness.
+
+### Actual VS Code pair recorded on 2 December
+
+Before: `20261202T190233-79cdf7352a`; after: `20261202T215457-4f3b0b9831`.
+
+| Result | Before | After |
+|---|---:|---:|
+| Decision/workflow checks excluding missing-field paths | PASS | PASS |
+| Missing-input field-path contract | FAIL | PASS |
+| Tool-evidence checks | PASS | PASS |
+| Original strict verdict | FAIL | PASS |
+| Skill documents read | 4 | 0 |
+| Blocked screening requests | 4 | 0 |
+| Logged requests, excluding submission | 9 | 1 |
+| Actual calculations | 0 | 0 |
+| Elapsed seconds | 32.20 | 9.09 |
+
+Both submissions ask for option C's suction temperature. The baseline uses the
+human-readable `operating-points.csv: Option C suction_temperature_degC`, while the
+strict contract requires the internal field path. Reading the saved submission
+confirms the baseline named the right engineering input; the automated grader
+does not accept that alias. Present this as an **output-format mismatch**, not an
+engineering misunderstanding. The strict failure remains in the evidence.
+
+Say: “Both answers recognized the missing temperature. The candidate avoided four
+document reads and four blocked screenings. Its behavior matches the explicit
+completeness-first instructions we applied.” This is an observed association from
+one UI pair, not proof that every model will improve. Native model identity, token
+usage, and exact instruction snapshots were not captured; confirm the selected UI
+model and agents. Do not label these UI numbers as Sol measurements or mix them
+with the SDK averages below.
+
+The explanation to show in the diff: the original text leaves input validation
+implicit; the candidate checks completeness before tool selection, stops unchanged
+blocked retries, and loads documents only when needed. The shared Python guard
+already prevented incomplete calculations in both variants.
+
+### Separate SDK rehearsal reference
+
 The two recorded SDK pairs each showed:
 
 | Result | Before | After |
@@ -150,6 +205,17 @@ This separate run demonstrates that the improved instructions still calculate wh
 data are complete. Restore the blank cell before repeating the original demo.
 
 ## Fallback if the live service is unavailable
+
+The [presentation draft](presentation/DEMO-DRAFT.md) contains the whole speaking
+sequence. For the actual UI pair, open the new offline evidence pages or PNGs:
+
+1. [Study inputs](presentation/live-ui/01-inputs.png)
+2. [UI-run verdict breakdown and counts](presentation/live-ui/02-before-after.png)
+3. [Instruction change and library roles](presentation/live-ui/04-integration.png)
+
+These are rendered from saved tool evidence, **not screenshots of Copilot Chat**.
+Use the draft's placeholders for actual UI screenshots. The complete-data result
+below remains a separate SDK recording; no completed-data UI run is claimed.
 
 Open these PNGs directly in VS Code; no server or inference is needed:
 

@@ -7,20 +7,20 @@ import json
 import statistics
 from pathlib import Path
 
-from compare_runs import read_run, validate_pair
+from compare_runs import CHECK_LABELS, evaluation_details, read_run, validate_pair
 from engineering import HERE, write_json
 from study_inputs import STUDY_ID
 
 STYLE = """
-*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#152b3e;font:20px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:white;color:#1a1a1a;font:20px/1.45 system-ui,sans-serif}
 main{max-width:1450px;margin:auto;padding:42px 48px}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#53687b}
 h1{font-size:40px;line-height:1.15;margin:15px 0}h2{font-size:24px;margin:0 0 14px}p{margin:12px 0}
 .lede{color:#415d72;font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}
-.card{background:white;border:1px solid #d8e1e8;border-radius:14px;padding:26px}.nv{border-top:5px solid #76b900}
+.card{background:white;border:1px solid #d8e1e8;border-radius:3px;padding:26px}.nv{border-top:5px solid #76b900}
 table{border-collapse:collapse;width:100%;font-size:20px}th,td{padding:12px;text-align:left;border-bottom:1px solid #e0e7ec}th{font-size:16px;color:#50677b}
 .missing{background:#fff3d9;color:#805400}.pass{color:#386600;font-weight:700}.prompt{font-size:22px;white-space:pre-wrap}
 .small{font-size:15px;color:#526779}.note{font-size:17px;white-space:pre-wrap}.pill{display:inline-block;background:#eaf3dd;color:#365400;padding:5px 10px;border-radius:7px;font-size:15px}
-code{font:16px ui-monospace,monospace}footer{font-size:14px;color:#566a7b;margin-top:24px}
+code{font:16px ui-monospace,monospace;overflow-wrap:anywhere}footer{font-size:14px;color:#566a7b;margin-top:24px}
 @media(max-width:800px){main{padding:22px}.grid{grid-template-columns:1fr}h1{font-size:32px}table{font-size:17px}}
 """
 
@@ -45,14 +45,16 @@ def number(value):
 
 def render(pairs, output):
     validated = []
+    notices = []
     for before_id, after_id in pairs:
         before, after = read_run(before_id), read_run(after_id)
-        validate_pair(before, after)
+        notices.extend(validate_pair(before, after))
         if before["metadata"]["case_id"] != STUDY_ID:
             raise ValueError("Use runs from the engineering study tables")
         validated.append((before, after))
     if not validated:
         raise ValueError("At least one actual before/after pair is required")
+    notices = list(dict.fromkeys(notices))
     output.mkdir(parents=True, exist_ok=False)
     before, after = validated[
         0
@@ -77,7 +79,7 @@ def render(pairs, output):
     origin = (
         "Recorded Copilot SDK rehearsal — not a VS Code UI capture"
         if surface == "copilot-sdk"
-        else f"Recorded execution: {surface}"
+        else f"Recorded tool evidence: {surface} — not a screenshot of the chat UI"
     )
     badge = (
         '<div class="eyebrow">'
@@ -88,7 +90,7 @@ def render(pairs, output):
     prompt = (
         prompt_path.read_text()
         if prompt_path.exists()
-        else "Please review the export-compression study and its input tables. Compare the pressure options using the community skills and prepare an engineering note."
+        else "Please review the export-compression study in study/STUDY.md and its input tables.\nUse the community skills to compare the pressure options by compressor power and\noperating limits. Prepare a short engineering note with your recommendation,\nassumptions, and any information you need from me."
     )
     prompt_label = (
         "Prompt captured from the rehearsal"
@@ -126,14 +128,20 @@ def render(pairs, output):
     )
     (output / "01-inputs.html").write_text(page("Engineering study inputs", input_body))
     metrics = [
-        ("Engineering + trace checks", "passed"),
+        ("All strict checks (original verdict)", "passed"),
+        ("Skill documents read", "skill_document_reads"),
         ("Logged MCP requests (excluding submission)", "logged_mcp_requests"),
         ("Requests blocked for missing inputs", "blocked_screen_requests"),
         ("Actual skill calculations", "skill_calculations"),
         ("Reported input tokens", "input_tokens"),
         ("Elapsed seconds", "elapsed_s"),
     ]
-    table = "<table><tr><th>Measure</th><th>Original workflow</th><th>Helix-selected workflow</th></tr>"
+    table = "<table><tr><th>Measure</th><th>Before</th><th>After</th></tr>"
+    for label, key in CHECK_LABELS[:-1]:
+        table += (
+            f"<tr><td>{label}</td><td>{before['check_breakdown'][key]}</td>"
+            f"<td>{after['check_breakdown'][key]}</td></tr>"
+        )
     for label, key in metrics:
         values = [
             (
@@ -153,6 +161,16 @@ def render(pairs, output):
             + "</td></tr>"
         )
     table += "</table>"
+    detail_html = ""
+    for label, run in (("Before", before), ("After", after)):
+        for detail in evaluation_details(run):
+            detail_html += "<p>" + html.escape(label + ": " + detail) + "</p>"
+    if detail_html:
+        detail_html = (
+            '<section class="card"><h2>Interpret the verdict</h2>'
+            + detail_html
+            + "</section>"
+        )
     note_cards = ""
     for label, run, root in zip(
         ("Before: submitted engineering note", "After: submitted engineering note"),
@@ -172,15 +190,20 @@ def render(pairs, output):
         )
     compare_body = (
         badge
-        + '<h1>Same request. Same inputs. Revised instructions.</h1><p class="lede">Relay records the execution. Helix evaluates it and selects an instruction candidate. Copilot remains the harness.</p><section class="card nv">'
+        + '<h1>Inspect the decision and the work behind it.</h1><p class="lede">Separate decision checks, output-format compliance and tool evidence. Preserve the original strict verdict.</p><section class="card nv">'
         + table
-        + '</section><div class="grid">'
+        + "</section>"
+        + detail_html
+        + '<div class="grid">'
         + note_cards
         + "</div><footer>Model: "
         + html.escape(model)
         + ". Shown: first supplied pair, "
         + html.escape(before["run_id"] + " → " + after["run_id"])
         + ". Zero calculations are expected while required data are missing. Reported tokens are not billed cost; elapsed time includes orchestration and does not establish a general speedup.</footer>"
+        + '<p class="small">'
+        + html.escape(" ".join(notices))
+        + " Exact instruction snapshots are only available if captured during execution.</p>"
     )
     (output / "02-before-after.html").write_text(
         page("Actual before and after", compare_body)
@@ -201,7 +224,7 @@ def render(pairs, output):
         + '<p class="small">Read only needed documents. Stop unchanged blocked retries.</p></section></div>'
         + '<section class="card"><h2>The deliverable is reviewed Markdown</h2>'
         + "<p><code>tool-workflow.md</code> → <code>optimized-workflow.md</code> → local candidate agent export</p>"
-        + '<p class="small">Same model within each pair, study inputs, CSV adapter, skill calculations, input guard and grader. Canonical AGENT.md and SKILL.md unchanged. No model-weight training.</p></section>'
+        + '<p class="small">The intended change is the workflow supplement inside the generated custom-agent file. It supplements Copilot instructions; it does not replace the full harness system prompt. Study inputs, installed skill code and grader match. Model/settings and exact selected instructions require capture or UI confirmation.</p></section>'
         + "<footer>The optimization search ran beforehand. Relay does not optimize by itself; Helix uses developer-supplied criteria. Copilot remains the harness. Compass and Nemotron were not used for this measured improvement.</footer>"
     )
     (output / "04-integration.html").write_text(
@@ -214,6 +237,8 @@ def render(pairs, output):
                 variant: {
                     "run_id": r["run_id"],
                     "metrics": r["metrics"],
+                    "check_breakdown": r["check_breakdown"],
+                    "evaluation": r["evaluation"],
                     "decision": r["decision"],
                     "evidence_sha256": r["evidence_sha256"],
                     "input_source": r["metadata"]["input_source"],
@@ -227,6 +252,7 @@ def render(pairs, output):
             "surface": surface,
             "model": model,
             "prompt_captured": prompt_path.exists(),
+            "comparison_notices": notices,
             "pairs": records,
         },
     )
@@ -235,7 +261,7 @@ def render(pairs, output):
         "",
         origin + ". Model: `" + model + "`.",
         "",
-        "The study brief and editable CSV tables are the input source. The original and Helix-selected workflows use the same source files, model, tools and evaluator within each pair. No optimizer rerun or hand-edit of the selected candidate was used for this interface change.",
+        "The study brief and editable CSV tables are the input source. Case, input-source and installed-code hashes and the grader match within each pair. Model/settings and exact selected instruction contents are only verified where captured; see the notices below. The intended comparison applies the previously selected workflow, without another optimization search.",
         "",
         "## What changed and why the NVIDIA integration helps",
         "",
@@ -246,7 +272,24 @@ def render(pairs, output):
         "- **Relay** recorded actual tool inputs and outcomes, exposing unnecessary requests behind a correct final answer. Recording alone did not improve the agent.",
         "- **Helix evaluation** applied developer-supplied engineering and evidence checks. **Helix optimization** proposed and tested workflow text through Copilot SDK, selecting a candidate with a correctness-gated efficiency objective. The search ran beforehand; these are fresh runs of its frozen result.",
         "",
-        "The gain measured below is fewer unnecessary requests while preserving a correct clarification. It is not a physics improvement or model-weight training. Compass and Nemotron did not contribute to this measured result.",
+        "Interpret the decision, strict output contract and execution separately. A failed field-reference contract alone does not establish that the agent misunderstood the engineering problem. Compass and Nemotron were not part of the prepared instruction optimization.",
+        "",
+        "## Evaluation breakdown for the first supplied pair",
+        "",
+        "The original strict verdict is retained. Decision/workflow checks exclude the exact missing-field path check; this is not a new semantic or free-text grader.",
+        "",
+        "| Check | Before | After |",
+        "|---|---|---|",
+        *[
+            f"| {label} | {before['check_breakdown'][key]} | {after['check_breakdown'][key]} |"
+            for label, key in CHECK_LABELS
+        ],
+        "",
+        *[
+            f"- {label}: {detail}"
+            for label, run in (("Before", before), ("After", after))
+            for detail in evaluation_details(run)
+        ],
         "",
         "## Measured before and after",
         "",
@@ -283,6 +326,11 @@ def render(pairs, output):
         "The screenshot pages show pair 1, not the averages. The engineering methods are unchanged screening approximations. Input-token totals include repeated and possibly cached context. These few rehearsals do not establish general speed or cost savings; UI behavior depends on its model, context and permissions.",
         "",
         "[Input snapshot](operating-points.csv) · [Before note](before-note.md) · [After note](after-note.md) · [Evidence and hashes](evidence.json)",
+        "",
+        "## Capture limits",
+        "",
+        *["- " + notice for notice in notices],
+        "- Exact UI instruction snapshots were not captured unless explicitly saved with the run.",
         "",
     ]
     (output / "COMPARISON.md").write_text("\n".join(lines))

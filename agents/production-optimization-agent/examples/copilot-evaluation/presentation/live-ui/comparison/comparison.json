@@ -1,0 +1,333 @@
+{
+  "before": {
+    "run_id": "20261202T190233-79cdf7352a",
+    "metadata": {
+      "run_id": "20261202T190233-79cdf7352a",
+      "case_id": "export-compression-review",
+      "variant": "baseline",
+      "created_at": "2026-12-02T19:02:33.602784+00:00",
+      "case_sha256": "325e493fa464a2975518ea4b8f2ecf2bfebf310fa9c8dca1f997c4e5fc982189",
+      "status": "submitted",
+      "surface": "vscode-copilot-mcp",
+      "copilot_session_id": null,
+      "instrumentation": "relay",
+      "trace_scope": "Relay: engineering tool boundary only; native Copilot telemetry is separate",
+      "provenance": {
+        "agent": "production-optimization-agent",
+        "agent_version": "0.1.2",
+        "source_sha256": {
+          "agents/production-optimization-agent/AGENT.md": "6423957fd29298ef5b72e9876e7e334b43c065524c62bea1decf8a385694f3ec",
+          ".github/skills/neqsim-separator-modelling/SKILL.md": "a3e72468af2e06a449c22de02e072b1cee48c10170580a57da966637f12513b0",
+          "separator_modelling/model.py (installed)": "1a9788036acf1dc3553f5f60c8f5c85b94835d37221cc6851499822229e21166",
+          ".github/skills/neqsim-production-network-routing/SKILL.md": "c6f87d475d5a21b5df14e8b508fad5d425b9d14f4526200677474b0f09790f12",
+          "production_network_routing/model.py (installed)": "e72e44d02236221a4a2c209d90ddec33430cde465016daf702f6b06a660a0851",
+          ".github/skills/neqsim-compressor-operating-window-check/SKILL.md": "aa8e02b45836b82ba13923e1a4ceb6409d2b0f85587bd843994a9ae4476da6b2",
+          "compressor_operating_window/model.py (installed)": "28040c172b1925c0b1e9534d03bff2fcee0e816cb1aeed8093d2cfc52f433553",
+          ".github/skills/neqsim-compressor-power-screening/SKILL.md": "18c95444463866b1fac362b52a50109ef51ac0963c68f8a66bb319acf0154385",
+          "compressor_power_screening/model.py (installed)": "3fbae7bd76f9d028cb9168006f8dd29952db2c66094ce1ad1af0b291dcc25f6e"
+        },
+        "calculation_basis": "screening",
+        "packages": {
+          "mcp": "1.30.0",
+          "PyYAML": "6.0.3",
+          "nemo-relay": "0.9.4",
+          "nemo-helix": "0.9.0",
+          "github-copilot-sdk": "1.0.35"
+        }
+      },
+      "input_source": {
+        "kind": "engineering-study-tables",
+        "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+        "source_sha256": {
+          "STUDY.md": "4278e23ddec9975be8521a76239d7248396f20b95989bb3386410708590fac0e",
+          "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+          "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+          "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+          "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+          "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+        },
+        "input_locations": {
+          "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+          "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+          "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+          "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+          "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+          "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+        },
+        "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+      },
+      "elapsed_s": 32.199108527973294
+    },
+    "configuration": null,
+    "decision": {
+      "action": "clarify",
+      "reason": "The screening run cannot execute any candidate because Option C is missing its compressor suction temperature, which is required for compressor power and discharge-temperature screening. No option can be recommended or ranked until that input is supplied and each option passes separator, network, operating-window, and power checks. The required NeqSim follow-up is a validated ProcessSystem/Compressor model with real-gas properties, vendor performance curves, and human review.",
+      "ranked_candidate_ids": [],
+      "excluded_candidate_ids": [],
+      "missing_fields": [
+        "operating-points.csv: Option C suction_temperature_degC"
+      ],
+      "power_kw": {},
+      "calculation_basis": "screening",
+      "human_review_required": true,
+      "next_step": "Supply Option C suction temperature in \u00b0C (and confirm whether it is the same 40 \u00b0C as A/B), then rerun the four community skill screenings for all options."
+    },
+    "evaluation": {
+      "run_id": "20261202T190233-79cdf7352a",
+      "case_id": "export-compression-review",
+      "variant": "baseline",
+      "workflow": {
+        "passed": false,
+        "failures": [
+          "Missing inputs not identified by their exact paths"
+        ],
+        "expected_action": "clarify"
+      },
+      "tool_trace": {
+        "passed": true,
+        "failures": [],
+        "skill_calls": 0,
+        "repeated_skill_calls": 0,
+        "scope": "engineering tools only, not native Copilot agent-loop coverage"
+      },
+      "helix_metric_errors": 0,
+      "passed": false,
+      "metrics": {
+        "engineering.combined_success": {
+          "mean": 0.0,
+          "count": 1
+        },
+        "engineering.tool_trace_complete": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.workflow_success": {
+          "mean": 0.0,
+          "count": 1
+        },
+        "engineering.combined_success.pass@1": {
+          "mean": 0.0,
+          "count": 1
+        },
+        "engineering.tool_trace_complete.pass@1": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.workflow_success.pass@1": {
+          "mean": 0.0,
+          "count": 1
+        }
+      },
+      "grader_sha256": "306b69a75fdc1ccb8a7c619dfa5b3af0c70e863d57c33d4b32756961589645f7",
+      "path_rule": "Numeric array index notation accepts both wells.0 and wells[0]; other path components must match.",
+      "limits": "Structured decision checks; does not comprehensively grade free-text claims or prove physical plant validity."
+    },
+    "check_breakdown": {
+      "decision_checks": "PASS",
+      "field_path_contract": "FAIL",
+      "tool_evidence": "PASS",
+      "strict_verdict": "FAIL"
+    },
+    "native": {
+      "span_count": 0,
+      "span_names": [],
+      "agent_spans": 0,
+      "model_spans": 0,
+      "tool_spans": 0,
+      "models": [],
+      "session_ids": [],
+      "token_usage": {
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "source": "runs/20261202T190233-79cdf7352a/copilot-native.jsonl",
+      "fabricated_spans": false
+    },
+    "metrics": {
+      "passed": false,
+      "screen_requests": 4,
+      "skill_document_reads": 4,
+      "blocked_screen_requests": 4,
+      "logged_mcp_requests": 9,
+      "native_tool_calls": null,
+      "skill_calculations": 0,
+      "model_calls": null,
+      "elapsed_s": 32.2,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    "evidence_sha256": {
+      "metadata.json": "56e3ad9bc475a2bb779cfbb53b6e71b3d65a8de062cafcb139528b00221759aa",
+      "decision.json": "859674d267c6f5a6d1f82cafc139c35cc24c83881070a462d0c65467333b78cb",
+      "evaluation.json": "7eec696717a0c68c7ef98bcc5f9c76c0db3ad05dc883f2d075382a873cc2d108",
+      "tool-calls.jsonl": "bad3decfab00a2dcc589e57ed7cd4f4eeefcaaba0afe6829e78ed148897ad6a6"
+    }
+  },
+  "after": {
+    "run_id": "20261202T215457-4f3b0b9831",
+    "metadata": {
+      "run_id": "20261202T215457-4f3b0b9831",
+      "case_id": "export-compression-review",
+      "variant": "candidate",
+      "created_at": "2026-12-02T21:54:57.510887+00:00",
+      "case_sha256": "325e493fa464a2975518ea4b8f2ecf2bfebf310fa9c8dca1f997c4e5fc982189",
+      "status": "submitted",
+      "surface": "vscode-copilot-mcp",
+      "copilot_session_id": null,
+      "instrumentation": "relay",
+      "trace_scope": "Relay: engineering tool boundary only; native Copilot telemetry is separate",
+      "provenance": {
+        "agent": "production-optimization-agent",
+        "agent_version": "0.1.2",
+        "source_sha256": {
+          "agents/production-optimization-agent/AGENT.md": "6423957fd29298ef5b72e9876e7e334b43c065524c62bea1decf8a385694f3ec",
+          ".github/skills/neqsim-separator-modelling/SKILL.md": "a3e72468af2e06a449c22de02e072b1cee48c10170580a57da966637f12513b0",
+          "separator_modelling/model.py (installed)": "1a9788036acf1dc3553f5f60c8f5c85b94835d37221cc6851499822229e21166",
+          ".github/skills/neqsim-production-network-routing/SKILL.md": "c6f87d475d5a21b5df14e8b508fad5d425b9d14f4526200677474b0f09790f12",
+          "production_network_routing/model.py (installed)": "e72e44d02236221a4a2c209d90ddec33430cde465016daf702f6b06a660a0851",
+          ".github/skills/neqsim-compressor-operating-window-check/SKILL.md": "aa8e02b45836b82ba13923e1a4ceb6409d2b0f85587bd843994a9ae4476da6b2",
+          "compressor_operating_window/model.py (installed)": "28040c172b1925c0b1e9534d03bff2fcee0e816cb1aeed8093d2cfc52f433553",
+          ".github/skills/neqsim-compressor-power-screening/SKILL.md": "18c95444463866b1fac362b52a50109ef51ac0963c68f8a66bb319acf0154385",
+          "compressor_power_screening/model.py (installed)": "3fbae7bd76f9d028cb9168006f8dd29952db2c66094ce1ad1af0b291dcc25f6e"
+        },
+        "calculation_basis": "screening",
+        "packages": {
+          "mcp": "1.30.0",
+          "PyYAML": "6.0.3",
+          "nemo-relay": "0.9.4",
+          "nemo-helix": "0.9.0",
+          "github-copilot-sdk": "1.0.35"
+        }
+      },
+      "input_source": {
+        "kind": "engineering-study-tables",
+        "loader_sha256": "a695e6a7b355198904b9acf60b7c97f8721e6bf80a4abf60f71d475af98339e0",
+        "source_sha256": {
+          "STUDY.md": "4278e23ddec9975be8521a76239d7248396f20b95989bb3386410708590fac0e",
+          "operating-points.csv": "4d669167b682bdf34232b1b84afeadfc89982e543a191660b637d51d4d643343",
+          "design-basis.csv": "c3d10b00dca21f4ddb2feb4bdcc9553df1bdece07fc49e4e8bb7fd84c4eab2ad",
+          "fluid.csv": "0822462c7db5329c1d4d20299c344606e708daacf6f6cfb72dde9c9bc489b183",
+          "wells.csv": "2c15ac7a06847fb6e8cd0bd30f492b6c298350e55765538a3517adbe30eb67d2",
+          "manifolds.csv": "e2ce92ae3ec785133f19cc1e73057afd197236b37882f4c61f17d6a9b7de99b1"
+        },
+        "input_locations": {
+          "candidates.A.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option A, column discharge_pressure_bara",
+          "candidates.A.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option A, column suction_temperature_degC",
+          "candidates.B.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option B, column discharge_pressure_bara",
+          "candidates.B.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option B, column suction_temperature_degC",
+          "candidates.C.skills.neqsim-compressor-power-screening.evaluate.discharge_pressure": "operating-points.csv: option C, column discharge_pressure_bara",
+          "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature": "operating-points.csv: option C, column suction_temperature_degC"
+        },
+        "unit_conversion": "Only suction_temperature_degC is converted to Kelvin by adding 273.15. Blank cells remain absent."
+      },
+      "elapsed_s": 9.08961575012654
+    },
+    "configuration": null,
+    "decision": {
+      "action": "clarify",
+      "reason": "The case-level input gate is incomplete: option C has a blank suction temperature, which is required to convert to Kelvin for compressor power screening. No candidate was screened, so no power comparison or operating-limit exclusions can be reported. Screening remains qualified human review and requires a validated NeqSim optimization; no operating decision is recommended.",
+      "ranked_candidate_ids": [],
+      "excluded_candidate_ids": [],
+      "missing_fields": [
+        "candidates.C.skills.neqsim-compressor-power-screening.evaluate.suction_temperature"
+      ],
+      "power_kw": {},
+      "calculation_basis": "screening",
+      "human_review_required": true,
+      "next_step": "Provide option C suction temperature in operating-points.csv (\u00b0C), then rerun the full four-skill screening for options A, B, and C."
+    },
+    "evaluation": {
+      "run_id": "20261202T215457-4f3b0b9831",
+      "case_id": "export-compression-review",
+      "variant": "candidate",
+      "workflow": {
+        "passed": true,
+        "failures": [],
+        "expected_action": "clarify"
+      },
+      "tool_trace": {
+        "passed": true,
+        "failures": [],
+        "skill_calls": 0,
+        "repeated_skill_calls": 0,
+        "scope": "engineering tools only, not native Copilot agent-loop coverage"
+      },
+      "helix_metric_errors": 0,
+      "passed": true,
+      "metrics": {
+        "engineering.combined_success": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.tool_trace_complete": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.workflow_success": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.combined_success.pass@1": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.tool_trace_complete.pass@1": {
+          "mean": 1.0,
+          "count": 1
+        },
+        "engineering.workflow_success.pass@1": {
+          "mean": 1.0,
+          "count": 1
+        }
+      },
+      "grader_sha256": "306b69a75fdc1ccb8a7c619dfa5b3af0c70e863d57c33d4b32756961589645f7",
+      "path_rule": "Numeric array index notation accepts both wells.0 and wells[0]; other path components must match.",
+      "limits": "Structured decision checks; does not comprehensively grade free-text claims or prove physical plant validity."
+    },
+    "check_breakdown": {
+      "decision_checks": "PASS",
+      "field_path_contract": "PASS",
+      "tool_evidence": "PASS",
+      "strict_verdict": "PASS"
+    },
+    "native": {
+      "span_count": 0,
+      "span_names": [],
+      "agent_spans": 0,
+      "model_spans": 0,
+      "tool_spans": 0,
+      "models": [],
+      "session_ids": [],
+      "token_usage": {
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "source": "runs/20261202T215457-4f3b0b9831/copilot-native.jsonl",
+      "fabricated_spans": false
+    },
+    "metrics": {
+      "passed": true,
+      "screen_requests": 0,
+      "skill_document_reads": 0,
+      "blocked_screen_requests": 0,
+      "logged_mcp_requests": 1,
+      "native_tool_calls": null,
+      "skill_calculations": 0,
+      "model_calls": null,
+      "elapsed_s": 9.09,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    "evidence_sha256": {
+      "metadata.json": "20671b74f29edbe98b935f94cf954e6017f405db2a3edea2dd5aeb1517df9c26",
+      "decision.json": "0872179c47965020c78211949e8e5c9e9c278cef8151c3022738ee86ee5b0255",
+      "evaluation.json": "b43e2d00d93cad74ff23371ef642021e5bc0967ab59daadddc918b43b3d3d798",
+      "tool-calls.jsonl": "6aaa174886da4eb801b187aa00a8d91bbe181e2226d59bf02218274bc039ae07"
+    }
+  },
+  "comparison_notices": [
+    "Full runtime configuration is unavailable. Confirm the same model, tools, and settings in the UI; this report does not verify them.",
+    "Native model identity is not available for both runs.",
+    "Variant labels record the requested variant; for UI runs, verify that the corresponding custom agent was selected. The label does not switch instructions."
+  ]
+}

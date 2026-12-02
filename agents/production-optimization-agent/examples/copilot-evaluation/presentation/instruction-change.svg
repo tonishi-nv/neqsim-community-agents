@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">The changed Markdown supplement becomes part of a custom-agent file</title>
+  <desc id="desc">The canonical AGENT.md body and common study adapter are combined with either the original workflow or the selected optimized workflow. This produces baseline and candidate custom-agent files. Copilot uses the selected file alongside its own harness instructions and the same user request. Only the workflow supplement changes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#58636b" stroke-width="1.5"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#1a1a1a}
+      .h {font-size:25px;font-weight:700} .b {font-size:20px;font-weight:700}
+      .t {font-size:18px} .s {font-size:16px;fill:#52616b}
+      .box {fill:white;stroke:#a9b3b9;stroke-width:1.5}
+      .green {fill:#f2f8e7;stroke:#76b900;stroke-width:2}
+      .line {fill:none;stroke:#58636b;stroke-width:1.8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="white"/>
+  <rect x="40" y="32" width="6" height="30" fill="#76b900"/>
+  <text x="60" y="57" class="h">We changed reusable agent guidance, not the engineer's request</text>
+  <text x="60" y="88" class="t">Prompt optimization here means replacing one Markdown workflow supplement.</text>
+  <rect x="60" y="124" width="1080" height="65" rx="3" class="box"/>
+  <text x="80" y="151" class="b">Shared source: canonical AGENT.md body + study-adapter.md</text>
+  <text x="80" y="176" class="s">Same role, engineering responsibilities, study interface and tool contract</text>
+  <path d="M320 189 V224" class="line"/><path d="M880 189 V224" class="line"/>
+  <rect x="60" y="227" width="520" height="102" rx="3" class="box"/>
+  <text x="80" y="258" class="b">Before: + tool-workflow.md</text>
+  <text x="80" y="287" class="t">Read skills as needed → screen → submit</text>
+  <text x="80" y="313" class="s">Missing-input orchestration remains implicit</text>
+  <rect x="620" y="227" width="520" height="102" rx="3" class="green"/>
+  <text x="640" y="258" class="b">After: + optimized-workflow.md</text>
+  <text x="640" y="287" class="t">Check completeness → clarify or screen → submit</text>
+  <text x="640" y="313" class="s">Load only needed documents; stop unchanged blocked retries</text>
+  <path d="M320 329 V363" class="line"/><path d="M880 329 V363" class="line"/>
+  <rect x="60" y="366" width="520" height="85" rx="3" class="box"/>
+  <text x="80" y="395" class="b">Generated baseline custom-agent file</text>
+  <text x="80" y="426" class="s">production-optimization-observed.agent.md</text>
+  <rect x="620" y="366" width="520" height="85" rx="3" class="green"/>
+  <text x="640" y="395" class="b">Generated candidate custom-agent file</text>
+  <text x="640" y="426" class="s">production-optimization-observed-candidate.agent.md</text>
+  <path d="M320 451 V479 H600 V506" class="line"/><path d="M880 451 V479 H600" fill="none" stroke="#58636b" stroke-width="1.8"/>
+  <rect x="60" y="509" width="1080" height="76" rx="3" class="box"/>
+  <text x="80" y="541" class="b">Select one custom agent → fresh Copilot chat → same engineering request</text>
+  <text x="80" y="568" class="t">Custom guidance supplements Copilot's harness instructions. No model-weight update.</text>
+  <text x="60" y="617" class="s">Both generated files live in repository-root .github/agents/. Exact UI prompt assembly was not captured in these runs.</text>
+</svg>

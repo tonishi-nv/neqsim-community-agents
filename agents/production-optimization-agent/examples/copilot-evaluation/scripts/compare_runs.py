@@ -12,6 +12,59 @@ from pathlib import Path
 from engineering import HERE
 from observability import native_summary
 
+FIELD_PATH_FAILURE = "Missing inputs not identified by their exact paths"
+CHECK_LABELS = (
+    ("Decision/workflow checks excluding missing-field paths", "decision_checks"),
+    ("Missing-input field-path contract", "field_path_contract"),
+    ("Tool-evidence checks", "tool_evidence"),
+    ("All strict checks (original verdict)", "strict_verdict"),
+)
+
+
+def evaluation_breakdown(score):
+    """Explain existing verdicts without regrading or accepting field aliases."""
+    workflow = score.get("workflow", {})
+    failures = workflow.get("failures")
+    detailed = isinstance(failures, list) and (
+        workflow.get("passed") is True
+        or (workflow.get("passed") is False and bool(failures))
+    )
+    decision = "not evaluated"
+    paths = "not evaluated"
+    if detailed:
+        decision = "FAIL" if any(f != FIELD_PATH_FAILURE for f in failures) else "PASS"
+        if workflow.get("expected_action") == "clarify":
+            paths = "FAIL" if FIELD_PATH_FAILURE in failures else "PASS"
+        elif workflow.get("expected_action") == "report":
+            paths = "not applicable"
+    trace = score.get("tool_trace", {}).get("passed")
+    return {
+        "decision_checks": decision,
+        "field_path_contract": paths,
+        "tool_evidence": (
+            "not evaluated" if trace is None else ("PASS" if trace else "FAIL")
+        ),
+        "strict_verdict": "PASS" if score["passed"] else "FAIL",
+    }
+
+
+def evaluation_details(run):
+    """Human-readable explanation shared by comparison and offline evidence pages."""
+    score = run["evaluation"]
+    details = list(score.get("workflow", {}).get("failures", []))
+    details += score.get("tool_trace", {}).get("failures", [])
+    if score.get("helix_metric_errors"):
+        details.append(f"Helix metric errors: {score['helix_metric_errors']}")
+    if FIELD_PATH_FAILURE in details:
+        details.append(
+            "This is a strict field-reference mismatch. Review the submitted reference "
+            "to decide whether it identifies the correct engineering input. The "
+            "report does not convert it to an accepted path or change the verdict."
+        )
+    if not details and not score["passed"]:
+        details.append("Failed verdict recorded without detailed failure reasons.")
+    return details
+
 
 def read_run(run_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", run_id):
@@ -34,6 +87,7 @@ def read_run(run_id):
         if line.strip()
     ]
     native = native_summary(directory / "copilot-native.jsonl")
+    native["source"] = (Path("runs") / run_id / "copilot-native.jsonl").as_posix()
     config_path = directory / "configuration.json"
     config = json.loads(config_path.read_text()) if config_path.exists() else None
     for name in [
@@ -49,10 +103,12 @@ def read_run(run_id):
         "configuration": config,
         "decision": json.loads(raw["decision.json"]),
         "evaluation": score,
+        "check_breakdown": evaluation_breakdown(score),
         "native": native,
         "metrics": {
             "passed": score["passed"],
             "screen_requests": sum(c["name"] == "screen_candidate" for c in calls),
+            "skill_document_reads": sum(c["name"] == "read_skill" for c in calls),
             "blocked_screen_requests": sum(
                 c["name"] == "screen_candidate"
                 and c.get("result", {}).get("status") == "missing-input"
@@ -144,7 +200,7 @@ def compare_runs(before_id, after_id, output_dir=None):
     lines = [
         "# Before and after: " + before["metadata"]["case_id"],
         "",
-        "Before uses the original workflow; after uses the reviewed candidate instructions. Both runs use Relay; the optional no-NVIDIA opening is separate. This report measures execution; candidate authorship and optimizer provenance belong to the linked experiment record, not to the baseline/candidate labels.",
+        "The intended comparison is original workflow versus reviewed candidate instructions. Both runs use Relay; the optional no-NVIDIA opening is separate. This report measures execution; candidate authorship and optimizer provenance belong to the linked experiment record, not to the baseline/candidate labels. See instruction-capture limits below.",
         "",
         "| What changes | Before | After |",
         "|---|---|---|",
@@ -153,11 +209,39 @@ def compare_runs(before_id, after_id, output_dir=None):
         "",
         f"[Original workflow]({link(Path('tool-workflow.md'))}) · [Walkthrough and candidate provenance]({link(Path('README.md'))})",
         "",
+        "## Decision, output contract, and evidence",
+        "",
+        "These rows explain the existing evaluation. The strict verdict and optimizer score are unchanged. Passing the decision/workflow row does not establish that a noncanonical missing-field reference is semantically correct or that all narrative claims are correct.",
+        "",
+        "| Check | Before | After |",
+        "|---|---|---|",
+    ]
+    for label, key in CHECK_LABELS:
+        lines.append(
+            f"| {label} | {before['check_breakdown'][key]} | {after['check_breakdown'][key]} |"
+        )
+    for name, run in [("Before", before), ("After", after)]:
+        details = evaluation_details(run)
+        lines += [
+            "",
+            f"**{name}:** action `{run['decision'].get('action', 'not recorded')}`.",
+            "",
+        ]
+        lines.extend("- " + detail for detail in details)
+        fields = run["decision"].get("missing_fields")
+        if fields:
+            lines += ["", "Submitted missing-field references:", "", "```text"]
+            lines += [str(field) for field in fields]
+            lines += ["```"]
+    lines += [
+        "",
+        "## Execution counts",
+        "",
         "| Measure | Before | After | Change |",
         "|---|---:|---:|---:|",
     ]
     for label, key in [
-        ("Helix engineering + trace checks", "passed"),
+        ("Skill documents read", "skill_document_reads"),
         ("Screen requests", "screen_requests"),
         ("Screen requests rejected for missing inputs", "blocked_screen_requests"),
         ("Logged MCP requests, excluding submission", "logged_mcp_requests"),
@@ -169,16 +253,12 @@ def compare_runs(before_id, after_id, output_dir=None):
         ("Elapsed seconds", "elapsed_s"),
     ]:
         x, y = b[key], a[key]
-        if key == "passed":
-            values = ["PASS" if v else "FAIL" for v in (x, y)]
-            change = "unchanged" if x == y else "changed"
-        else:
-            values = ["not captured" if v is None else str(v) for v in (x, y)]
-            change = (
-                "unknown"
-                if x is None or y is None
-                else (f"{y-x:+.2f}" if key == "elapsed_s" else f"{y-x:+d}")
-            )
+        values = ["not captured" if v is None else str(v) for v in (x, y)]
+        change = (
+            "unknown"
+            if x is None or y is None
+            else (f"{y-x:+.2f}" if key == "elapsed_s" else f"{y-x:+d}")
+        )
         lines.append(f"| {label} | {values[0]} | {values[1]} | {change} |")
     reduction = b["screen_requests"] - a["screen_requests"]
     lines += [
@@ -187,7 +267,7 @@ def compare_runs(before_id, after_id, output_dir=None):
         + (
             "Both runs passed."
             if b["passed"] and a["passed"]
-            else "At least one run failed; inspect its evaluation before accepting the change."
+            else "At least one run failed the strict evaluation; inspect the breakdown above before claiming an engineering-correctness improvement."
         ),
         "",
         "The server request log records begin/read/screen calls; submission is saved separately in decision.json. Native tool spans include submission and may include other harness tools. Missing native counts mean not captured, not zero. Elapsed time runs from begin_case to submission and can include approval pauses; it is not model-only latency. One pair does not establish a speedup or cost saving.",
