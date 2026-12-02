@@ -243,6 +243,8 @@ agent/model loop.
 
 For diagrams, middleware examples, alternatives, and the limits of the demonstrated
 benefits, see [NeMo Relay explained](docs/relay-explained.md).
+For the LLM's role, genetic search, scoring, and how the selected prompt becomes a
+VS Code candidate agent, see [NeMo Helix explained](docs/helix-explained.md).
 
 | Component | What it contributes here | Documentation |
 |---|---|---|

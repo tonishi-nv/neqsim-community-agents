@@ -7,6 +7,8 @@ and control supported calls. It does not improve engineering decisions merely by
 being installed. This note refers to **Relay 0.9.4**, pinned by this demo.
 [Relay overview](https://docs.nvidia.com/nemo/relay/v0.9.4/about-nemo-relay/overview).
 
+For the next step, see [how Helix proposes, tests, and selects instruction changes](helix-explained.md).
+
 ## Where it fits
 
 ![Instrumentation choices and an illustrative middleware execution path](relay-explained.svg)
