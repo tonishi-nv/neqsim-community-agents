@@ -6,10 +6,8 @@ actual VS Code tool records from 2 December 2026. This manuscript accompanies th
 [offline PDF](equinor-copilot-engineering-demo-draft.pdf).
 It follows [PRESENTER.md](../PRESENTER.md).
 
-**Design:** 16:9, white background, charcoal text, NVIDIA green `#76B900` for one
-accent rule or the changed instruction. Use plain tables and diagrams, no stock
-imagery. Keep screenshot placeholders until genuine UI captures are available.
-The linked PNGs are offline evidence renderings, not fabricated chat screenshots.
+The deck uses editable text and diagrams on a white background. Add genuine UI
+captures in its six placeholders. The linked PNGs are rendered evidence pages.
 
 **Evidence:** one UI pair, baseline `20261202T190233-79cdf7352a`, candidate
 `20261202T215457-4f3b0b9831`. The exact backend model and instruction snapshots were
@@ -27,9 +25,6 @@ the engineer's task and numerical methods the same.
 
 **Show:** the repository root, with `agents/production-optimization-agent/AGENT.md`,
 `agent.yaml`, and `examples/copilot-evaluation/` visible.
-
-**Screenshot placeholder A:** VS Code Explorer and selected custom-agent name.
-Exclude unrelated files and personal account details.
 
 **Say:** “This starts with the packages you already publish. We are testing how an
 agent uses existing screening skills, not introducing a new thermodynamic solver.”
@@ -50,6 +45,8 @@ Shared basis: 30 bara suction, 9.03 kg/s mass flow, 5,000 kW driver rating.
 Deliverable: a screening comparison, assumptions, and any missing information.
 
 **Show:** [offline inputs](live-ui/01-inputs.png), or the actual study and CSV in VS Code.
+
+**Screenshot placeholder A:** Explorer, study brief and input table with C's blank cell visible.
 
 **Say:** “These are public synthetic inputs, organized like the community example.
 The blank is deliberate. We must not infer C's compressor temperature from another
@@ -175,9 +172,6 @@ Neither library supplies the engineering acceptance criteria automatically.
 Changed source: **`tool-workflow.md` → `optimized-workflow.md`**.
 Generated destination: **`production-optimization-observed-candidate.agent.md`**.
 
-**Screenshot placeholder D:** exact [workflow diff](../evidence/helix-optimization/workflow.diff)
-beside the generated candidate file, focused on steps 2–4.
-
 **Say:** “This is a reusable custom-agent instruction change. You can call it
 prompt optimization, but we have not replaced Copilot's full system prompt. The
 custom-agent body is combined with the harness's own guidance. Our SDK integration
@@ -188,6 +182,9 @@ methods were not changed by the search. The same natural-language study request
 is used for both variants. [VS Code custom-agent behavior](https://code.visualstudio.com/docs/agent-customization/custom-agents).
 
 ## 09 — Explicit stopping rules explain the reduced work
+
+**Screenshot placeholder D:** the [workflow diff](../evidence/helix-optimization/workflow.diff),
+focused on steps 2–4.
 
 **On slide**
 
@@ -315,12 +312,4 @@ The PPTX contains editable text, diagrams, tables, screenshot placeholders, and
 speaker notes. Replace the six screenshot placeholders with real UI captures as
 available. The PDF is the rendered offline fallback; it does not include notes.
 
-To rebuild from the example directory with a separate presentation dependency:
-
-```bash
-uv run --no-project --with python-pptx==1.0.2 python scripts/build_presentation.py
-libreoffice --headless --convert-to pdf --outdir presentation \
-  presentation/equinor-copilot-engineering-demo-draft.pptx
-```
-
-The builder reads the saved public evidence and performs no model inference.
+Rebuild instructions are in the [maintainer guide](../docs/maintainer-guide.md#generate-an-offline-comparison).

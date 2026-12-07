@@ -1,6 +1,6 @@
 # Recorded VS Code comparison
 
-These artifacts use actual engineering MCP records from the user's VS Code chats:
+These artifacts use actual engineering MCP records from two VS Code chats:
 
 - Before: `20261202T190233-79cdf7352a` (baseline label).
 - After: `20261202T215457-4f3b0b9831` (candidate label).
@@ -35,6 +35,9 @@ Copilot Chat**. `evidence.json` embeds the decisions and evaluations with origin
 file hashes. Raw run links in the detailed report refer to local ignored runtime
 artifacts; they will not exist in a fresh clone. The committed notes, snapshots,
 JSON evidence, and rendered pages provide the offline record.
+
+`STUDY.md` is an unchanged input snapshot. Its relative example links retain their
+original location; use the [current study](../../study/STUDY.md) for navigation.
 
 The prior SDK pairs and completed-data follow-up remain in the parent folder.
 They are separate measurements and are not included in this pair's numbers.

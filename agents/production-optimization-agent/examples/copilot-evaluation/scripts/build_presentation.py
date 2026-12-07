@@ -1,7 +1,6 @@
 """Build the editable, offline PowerPoint from the reviewed demo and UI evidence.
 
 Run with a Python environment containing python-pptx. No inference is performed.
-The user explicitly authorized this local authoring route.
 """
 
 import json
@@ -153,7 +152,7 @@ def main():
         2.75,
         7.1,
         1.2,
-        "Keep the engineer’s task.\nInspect the agent’s work.",
+        "A compressor study.\nTwo instruction variants.",
         32,
         bold=True,
     )
@@ -266,7 +265,7 @@ def main():
     s = new(
         "Four MCP tools connect Copilot to existing skills",
         "The MCP adapter is demo code. The community skill implementations are reused unchanged.",
-        "Source: scripts/mcp_server.py · README.md tool registry",
+        "Source: scripts/mcp_server.py · scripts/README.md skill mapping",
         3,
     )
     table(
@@ -366,7 +365,7 @@ def main():
         5.8,
         11.6,
         0.85,
-        "Before: a readable CSV reference. After: the required internal JSON path.\nThis is a contract mismatch—not evidence of an engineering misunderstanding.",
+        "Before: a readable CSV reference. After: the required internal JSON path.\nBoth answers identified the missing engineering input.",
         20,
     )
 
@@ -478,7 +477,7 @@ def main():
 
     s = new(
         "Explicit stopping rules explain the reduced work",
-        "The observed behavior matches the selected completeness-first instructions; one pair is not a causal guarantee.",
+        "Check inputs before screening, then stop when required data are missing.",
         "Source: optimized-workflow.md, steps 2–4 · Exact diff in evidence/helix-optimization/workflow.diff",
         8,
     )
@@ -669,7 +668,7 @@ def main():
     s = new(
         "Reference: evidence, assumptions and offline sources",
         "The deck embeds its text and diagrams. Screenshot spaces are editable placeholders.",
-        "Draft · No automatic upstream publication · No Compass, Switchyard or Nemotron contribution to these results",
+        "Public synthetic study · Recorded VS Code pair and separate Copilot SDK experiments",
         13,
     )
     table(

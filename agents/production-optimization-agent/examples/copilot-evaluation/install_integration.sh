@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 DEMO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-[[ -x "$DEMO_DIR/.venv-basic/bin/python" ]] || { echo 'Run bash setup.sh and the no-NVIDIA baseline first.' >&2; exit 1; }
+[[ -x "$DEMO_DIR/.venv-basic/bin/python" ]] || { echo 'Run bash setup.sh first.' >&2; exit 1; }
 # Keep the initial environment free of the optional NVIDIA dependencies.
 "$DEMO_DIR/.venv-basic/bin/python" -m venv "$DEMO_DIR/.venv"
 "$DEMO_DIR/.venv/bin/python" -m pip install -r "$DEMO_DIR/requirements-integration.txt"

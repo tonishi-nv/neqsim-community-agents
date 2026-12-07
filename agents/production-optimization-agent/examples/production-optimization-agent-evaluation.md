@@ -34,29 +34,27 @@ composition, and objective differ. The snapshots are not a coupled flowsheet.
 The walkthrough first explains ordinary use, optionally demonstrating it without
 NVIDIA libraries. The recommended short presentation then records unchanged
 instructions, evaluates the actual decision and tool evidence, and compares a fresh
-session with a workflow generated and selected by Helix's prompt optimizer. Both measured chats
-have recording enabled. Both variants use the same deterministic missing-input guard.
+session with Helix-selected workflow instructions. Both measured chats have
+recording enabled. Both variants use the same deterministic missing-input guard.
 
 ## Expected Output
 
 A saved engineering note with a precise request for the missing temperature, no
 calculated powers or ranking, and an explicit human-review requirement. After the
-engineer supplies the temperature, a fresh run completes the screening comparison. The maintainer's before/after report checks
-correctness and counts unnecessary tool requests. A correct baseline may still
+engineer supplies the temperature, a fresh run completes the screening comparison.
+The maintainer's before/after report checks correctness and counts unnecessary tool requests. A correct baseline may still
 make requests that the guard rejects; an instruction change is useful only if the
 measured behavior improves without breaking the task.
 
 ## Run the Example
 
-Open the **community-agent repository root** in VS Code. Keep `AGENT.md`,
-`agent.yaml`, the existing screening example, and this example visible in Explorer.
+Open the **community-agent repository root** in VS Code.
 Use the [live presenter guide](copilot-evaluation/PRESENTER.md), or
 follow the [Copilot evaluation walkthrough](copilot-evaluation/README.md) for setup,
 two fresh chats, trace inspection, Helix evaluation, and report generation.
 
 The optional libraries are NeMo Relay for execution evidence and NeMo Helix for
-evaluation and bounded instruction optimization, with native Copilot telemetry and optional Compass diagnosis. They are
-example dependencies, not new entries in this agent's required engineering skills.
+evaluation and bounded instruction optimization. They are example dependencies, not new entries in this agent's required engineering skills.
 
 ## Assumptions and Limitations
 

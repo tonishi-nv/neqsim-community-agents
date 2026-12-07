@@ -21,3 +21,6 @@ __pycache__/
 *.tmp
 # Offline deck drafts and duplicated source material stay local until finalized.
 slides/
+# Office lock files created while editing the shared presentation.
+.~lock.*#
+~$*.pptx

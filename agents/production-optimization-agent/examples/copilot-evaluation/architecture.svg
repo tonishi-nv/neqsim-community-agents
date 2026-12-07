@@ -1,122 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1110" role="img" aria-labelledby="title desc">
-  <title id="title">Copilot engineering tools and the NVIDIA instruction-improvement loop</title>
-  <desc id="desc">The engineer uses Copilot with community agent instructions. Four MCP tools load study inputs, read skill documents, screen one option using four installed Python methods, and save a decision. Relay captures tool execution. Separately, maintainers use Helix evaluation and prompt optimization through Copilot SDK, review the selected Markdown and compare a fresh chat with the original workflow.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#536c80"/></marker>
-    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#598b16"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 710" role="img" aria-labelledby="title desc">
+  <title id="title">Copilot engineering workflow and instruction improvement</title>
+  <desc id="desc">Copilot calls four demo MCP tools backed by four existing community screening skills. Relay records tool execution. Maintainers use Helix to evaluate and test instruction candidates, then review and export the selected Markdown for a fresh Copilot chat.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#56616a"/></marker></defs>
   <style>
-    text{font-family:system-ui,-apple-system,sans-serif;fill:#183348}
-    .headline{font-size:29px;font-weight:700}.subtitle{font-size:18px;fill:#4b6578}
-    .lane{font-size:15px;font-weight:700;letter-spacing:1px;fill:#466176}
-    .heading{font-size:21px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#496479}
-    .code{font:16px ui-monospace,monospace;fill:#163a56}.skill{font:14px ui-monospace,monospace;fill:#163a56}
-    .box{fill:#fff;stroke:#cbd7e0;stroke-width:1.5}.nv{fill:#f4fae9;stroke:#82ac43;stroke-width:1.5}
-    .line{fill:none;stroke:#536c80;stroke-width:2;marker-end:url(#arrow)}
-    .capture{fill:none;stroke:#598b16;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#green-arrow)}
+    text{font-family:Arial,sans-serif;fill:#1a1a1a;font-size:18px}
+    .title{font-size:26px;font-weight:700}.heading{font-size:20px;font-weight:700}
+    .label{font-size:15px;fill:#56616a}.code{font-family:monospace;font-size:18px}
+    .box{fill:#fff;stroke:#cbd1d5;stroke-width:1.5}
+    .nv{fill:#f3f7ec;stroke:#76b900;stroke-width:1.5}
+    .arrow{fill:none;stroke:#56616a;stroke-width:1.7;marker-end:url(#arrow)}
   </style>
-  <rect width="1320" height="1110" rx="16" fill="#fff"/>
-  <text x="40" y="48" class="headline">Copilot stays the harness. The workflow instructions improve.</text>
-  <text x="40" y="80" class="subtitle">Four exposed MCP tools → four unchanged screening methods → evidence for a reviewed Markdown change</text>
+  <rect width="1080" height="710" fill="#fff"/>
+  <rect x="30" y="24" width="6" height="30" fill="#76b900"/>
+  <text x="48" y="48" class="title">From engineering study to tested instructions</text>
+  <text x="30" y="87" class="label">ENGINEER · Copilot session</text>
 
-  <rect x="32" y="112" width="1256" height="576" rx="14" fill="#f2f6f9"/>
-  <text x="52" y="142" class="lane">1 · ENGINEER SESSION — SAME TOOLS AND INPUTS BEFORE / AFTER</text>
+  <rect x="30" y="110" width="260" height="145" class="box"/>
+  <text x="48" y="143" class="heading">Copilot Chat in VS Code</text>
+  <text x="48" y="174">Community agent</text>
+  <text x="48" y="201">+ workflow supplement</text>
+  <text x="48" y="233" class="label">Selected model · fresh chat</text>
 
-  <rect x="52" y="176" width="322" height="210" rx="11" class="box"/>
-  <text x="72" y="210" class="heading">Copilot Chat in VS Code</text>
-  <text x="72" y="242" class="body">Selected model + fresh session</text>
-  <text x="72" y="274" class="code">Community AGENT.md</text>
-  <text x="72" y="300" class="body">+ original or improved workflow</text>
-  <text x="72" y="326" class="body">+ common study adapter</text>
-  <text x="72" y="363" class="small">Agent chooses calls and interprets results</text>
+  <rect x="30" y="280" width="260" height="100" class="box"/>
+  <text x="48" y="313" class="heading">Study inputs</text>
+  <text x="48" y="342">STUDY.md + CSV tables</text>
+  <text x="48" y="365" class="label">Explicit units; blanks preserved</text>
 
-  <rect x="456" y="176" width="370" height="340" rx="11" class="box"/>
-  <text x="476" y="210" class="heading">Engineering MCP server</text>
-  <text x="476" y="236" class="small">Local Python adapter · stdio transport</text>
-  <path d="M476 250 H806" stroke="#dce4eb"/>
-  <text x="476" y="280" class="code">begin_case</text>
-  <text x="476" y="303" class="small">Load / freeze inputs; return run ID</text>
-  <text x="476" y="340" class="code">read_skill</text>
-  <text x="476" y="363" class="small">Return one installed SKILL.md</text>
-  <text x="476" y="400" class="code">screen_candidate</text>
-  <text x="476" y="423" class="small">Run four methods for one option</text>
-  <text x="476" y="460" class="code">submit_decision</text>
-  <text x="476" y="483" class="small">Save answer; no grade returned</text>
+  <rect x="355" y="110" width="340" height="270" class="box"/>
+  <text x="375" y="143" class="heading">Engineering MCP adapter</text>
+  <text x="375" y="180" class="code">begin_case</text>
+  <text x="375" y="202" class="label">Load and freeze the study inputs</text>
+  <text x="375" y="230" class="code">read_skill</text>
+  <text x="375" y="252" class="label">Read an installed SKILL.md</text>
+  <text x="375" y="280" class="code">screen_candidate</text>
+  <text x="375" y="302" class="label">Run four methods for one option</text>
+  <text x="375" y="330" class="code">submit_decision</text>
+  <text x="375" y="352" class="label">Save the decision and engineering note</text>
 
-  <path d="M374 270 H450" class="line"/>
-  <path d="M456 314 H380" class="line"/>
-  <text x="388" y="259" class="small">calls</text>
-  <text x="385" y="339" class="small">results</text>
+  <rect x="760" y="110" width="290" height="270" class="box"/>
+  <text x="780" y="143" class="heading">Existing community skills</text>
+  <text x="780" y="184">Separator modelling</text>
+  <text x="780" y="218">Network routing</text>
+  <text x="780" y="252">Compressor operating window</text>
+  <text x="780" y="286">Compressor power screening</text>
+  <text x="780" y="328" class="label">Installed Python methods</text>
+  <text x="780" y="352" class="label">Independent screening calculations</text>
 
-  <rect x="902" y="176" width="366" height="152" rx="11" class="box"/>
-  <text x="922" y="210" class="heading">Actual study inputs</text>
-  <text x="922" y="242" class="code">study/STUDY.md + *.csv</text>
-  <text x="922" y="270" class="body">Equipment, options, fluid, network</text>
-  <text x="922" y="301" class="small">Explicit units; blank cells stay missing</text>
-  <path d="M902 280 H832" class="line"/>
-  <text x="844" y="267" class="small">load</text>
+  <path d="M290 178H349" class="arrow"/>
+  <path d="M355 220H296" class="arrow"/>
+  <path d="M290 330H349" class="arrow"/>
+  <path d="M695 280H754" class="arrow"/>
+  <text x="30" y="412" class="label">Shared input guard: missing required data → no calculations. Complete study → 3 options × 4 methods.</text>
 
-  <rect x="902" y="356" width="366" height="270" rx="11" class="box"/>
-  <text x="922" y="389" class="heading">Installed skill methods</text>
-  <text x="922" y="415" class="small">Called by screen_candidate</text>
-  <text x="922" y="451" class="skill">neqsim-separator-modelling</text>
-  <text x="922" y="481" class="skill">neqsim-production-network-routing</text>
-  <text x="922" y="511" class="skill">neqsim-compressor-operating-</text>
-  <text x="922" y="532" class="skill">window-check</text>
-  <text x="922" y="562" class="skill">neqsim-compressor-power-screening</text>
-  <text x="922" y="601" class="small">Python screening; no coupled simulation</text>
-  <path d="M826 400 H896" class="line"/>
-  <text x="842" y="387" class="small">run</text>
+  <text x="30" y="473" class="label">MAINTAINER · Record, evaluate, test and review</text>
 
-  <rect x="52" y="436" width="322" height="142" rx="11" class="box"/>
-  <text x="72" y="470" class="heading">Saved engineering answer</text>
-  <text x="72" y="502" class="code">engineering-note.md</text>
-  <text x="72" y="528" class="code">decision.json</text>
-  <text x="72" y="555" class="small">Clarification or supported ranking</text>
-  <path d="M456 460 H380" class="line"/>
-  <text x="390" y="449" class="small">save</text>
+  <rect x="30" y="497" width="240" height="126" class="nv"/>
+  <text x="48" y="530" class="heading">NeMo Relay</text>
+  <text x="48" y="563">Record tool execution</text>
+  <text x="48" y="594" class="label">Inputs, outputs and events</text>
 
-  <rect x="456" y="544" width="370" height="82" rx="10" fill="#e5edf3"/>
-  <text x="473" y="572" class="body">Shared input gate: missing → 0 calculations</text>
-  <text x="473" y="602" class="small">Complete: 3 options × 4 methods = 12</text>
-  <text x="52" y="658" class="small">Plain opening: no NVIDIA libraries. Recorded comparison: Relay enabled in both runs.</text>
+  <rect x="335" y="497" width="350" height="126" class="nv"/>
+  <text x="355" y="530" class="heading">NeMo Helix</text>
+  <text x="355" y="563">Evaluate with our Python checks</text>
+  <text x="355" y="594" class="label">Test instruction variants through Copilot SDK</text>
 
-  <rect x="32" y="716" width="1256" height="274" rx="14" fill="#f8faf5"/>
-  <text x="52" y="749" class="lane">2 · MAINTAINER WORKFLOW — CAPTURE, EVALUATE, OPTIMIZE, REVIEW</text>
-  <path d="M641 516 V534 H850 V702 H20 V855 H46" class="capture"/>
-  <rect x="450" y="690" width="365" height="24" fill="#fff"/>
-  <text x="462" y="707" class="small">Relay capture: engineering-tool boundary only</text>
+  <rect x="750" y="497" width="300" height="126" class="box"/>
+  <text x="770" y="530" class="heading">Review and export</text>
+  <text x="770" y="563">Selected workflow Markdown</text>
+  <text x="770" y="594" class="label">Generate the candidate custom agent</text>
+  <path d="M270 558H329" class="arrow"/>
+  <path d="M685 558H744" class="arrow"/>
 
-  <rect x="52" y="780" width="268" height="166" rx="11" class="nv"/>
-  <text x="72" y="816" class="heading">NeMo Relay</text>
-  <text x="72" y="849" class="body">Actual inputs and outputs</text>
-  <text x="72" y="876" class="body">Tool / skill execution events</text>
-  <text x="72" y="918" class="small">Records; does not optimize</text>
-
-  <rect x="368" y="780" width="268" height="166" rx="11" class="nv"/>
-  <text x="388" y="816" class="heading">Helix evaluation</text>
-  <text x="388" y="849" class="body">Fixed engineering checks</text>
-  <text x="388" y="876" class="body">+ execution-evidence checks</text>
-  <text x="388" y="918" class="small">Criteria supplied by developers</text>
-
-  <rect x="684" y="780" width="268" height="166" rx="11" class="nv"/>
-  <text x="704" y="816" class="heading" style="font-size:19px">Helix prompt optimizer</text>
-  <text x="704" y="849" class="body">Propose workflow Markdown</text>
-  <text x="704" y="876" class="body">Test through Copilot SDK</text>
-  <text x="704" y="918" class="small">Quality-gated efficiency score</text>
-
-  <rect x="1000" y="780" width="268" height="166" rx="11" class="box"/>
-  <text x="1020" y="816" class="heading">Maintainer review</text>
-  <text x="1020" y="849" class="body">Review selected instructions</text>
-  <text x="1020" y="876" class="body">Export local candidate agent</text>
-  <text x="1020" y="918" class="small">Search ran before the live demo</text>
-  <path d="M320 855 H362" class="line"/>
-  <path d="M636 855 H678" class="line"/>
-  <path d="M952 855 H994" class="line"/>
-  <text x="52" y="975" class="small">Evaluation consumes the saved decision and execution evidence. The optimizer makes fresh candidate trials and evaluates them.</text>
-
-  <rect x="52" y="1015" width="1216" height="65" rx="11" fill="#eaf3dd"/>
-  <text x="72" y="1042" class="heading">Apply reviewed Markdown → fresh Copilot chat → compare actual before / after evidence</text>
-  <text x="72" y="1067" class="small">Keep the model, inputs, tools and checks fixed. Only the workflow supplement changes. End users do not need to run Helix.</text>
-  <path d="M1134 946 V1009" class="line"/>
+  <text x="30" y="663">Apply the reviewed instructions → fresh Copilot chat → compare recorded runs</text>
+  <text x="30" y="691" class="label">Both measured chats use Relay. The optional plain opening does not. Relay captures the tool boundary, not the full model loop.</text>
 </svg>
