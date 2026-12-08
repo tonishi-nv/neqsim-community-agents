@@ -7,7 +7,7 @@ actual VS Code tool records from 2 December 2026. This manuscript accompanies th
 It follows [PRESENTER.md](../PRESENTER.md).
 
 The deck uses editable text and diagrams on a white background. Add genuine UI
-captures in its six placeholders. The linked PNGs are rendered evidence pages.
+captures in its six placeholders. The PDF is the offline fallback.
 
 **Evidence:** one UI pair, baseline `20261202T190233-79cdf7352a`, candidate
 `20261202T215457-4f3b0b9831`. The exact backend model and instruction snapshots were
@@ -44,7 +44,7 @@ Review three export-compressor pressure options using `STUDY.md` and editable CS
 Shared basis: 30 bara suction, 9.03 kg/s mass flow, 5,000 kW driver rating.
 Deliverable: a screening comparison, assumptions, and any missing information.
 
-**Show:** [offline inputs](live-ui/01-inputs.png), or the actual study and CSV in VS Code.
+**Show:** the study and CSV in VS Code, or slide 2 of the offline PDF.
 
 **Screenshot placeholder A:** Explorer, study brief and input table with C's blank cell visible.
 
@@ -130,7 +130,7 @@ calculation guard, and no incomplete calculation was allowed to run.”
 Before names the CSV location; after uses the required internal field path.
 Both submissions ask for option C's suction temperature.
 
-**Show:** [comparison breakdown](live-ui/comparison/COMPARISON.md).
+**Show:** [comparison breakdown](../evidence/vscode/COMPARISON.md).
 
 **Say:** “The baseline's FAIL was caused by a strict output contract. It wrote
 `operating-points.csv: Option C suction_temperature_degC`. Reading that reference
@@ -224,7 +224,7 @@ alone does not switch instructions. No Helix optimizer runs during this chat.
 Candidate path: **open case → identify missing temperature → submit clarification**.
 Native token counts and model identity: **not captured**.
 
-**Show:** [offline UI evidence](live-ui/02-before-after.png).
+**Show:** [recorded UI comparison](../evidence/vscode/COMPARISON.md), or this slide offline.
 **Screenshot placeholder E:** actual candidate chat with the selected agent and
 run ID `20261202T215457-4f3b0b9831` visible.
 
@@ -251,7 +251,7 @@ Separate recorded SDK follow-up:
 
 **12 actual skill calculations; checks passed.**
 
-**Show:** [completed-data SDK recording](03-completed-study.png).
+**Show:** [completed engineering note](../evidence/sdk-study/completed-note.md), or this slide offline.
 **Screenshot placeholder F:** replace with a genuine completed-data UI screenshot
 only after running and evaluating that follow-up; keep its run ID and surface label.
 
@@ -298,16 +298,15 @@ workflow would make a worthwhile regression case?
 | Open or capture | Purpose |
 |---|---|
 | [PRESENTER.md](../PRESENTER.md) | Full live workflow and commands. |
-| [UI comparison](live-ui/comparison/COMPARISON.md) | Counts, failure detail, run IDs and capture limits. |
-| [UI evidence JSON](live-ui/evidence.json) | Decisions, evaluations, hashes, and measurements. |
+| [UI comparison](../evidence/vscode/COMPARISON.md) | Counts, failure detail, run IDs and capture limits. |
+| [UI evidence JSON](../evidence/vscode/comparison.json) | Decisions, evaluations, hashes, and measurements. |
 | [Original supplement](../tool-workflow.md) / [selected supplement](../optimized-workflow.md) | Exact changed instruction text. |
 | [Optimizer report](../evidence/helix-optimization/COMPARISON.md) | Separate search/held-out evidence. |
 | [Relay](../docs/relay-explained.md) / [Helix](../docs/helix-explained.md) | Technical explanations and official reference links. |
 
 Capture A–F above at readable zoom, showing the actual selected agent and run ID.
-Use screenshots as additions, not replacements for the saved evidence. Copy the
-`presentation` folder and supporting Markdown/SVG files to the presentation laptop
-beforehand. Local PNGs and saved text do not require SSH, internet, or inference.
+Use screenshots as additions, not replacements for the saved evidence. Copy the PowerPoint and PDF to the presentation laptop beforehand; both are
+self-contained. Keep the repository clone for inspecting source evidence.
 The PPTX contains editable text, diagrams, tables, screenshot placeholders, and
 speaker notes. Replace the six screenshot placeholders with real UI captures as
 available. The PDF is the rendered offline fallback; it does not include notes.

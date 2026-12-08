@@ -85,7 +85,7 @@ it. OTel can record telemetry alongside ordinary application middleware too.
 ## Demonstrated value and deployment
 
 Relay helps expose unnecessary requests behind a useful final answer. The saved
-[UI pair](../presentation/live-ui/comparison/COMPARISON.md) shows **9 → 1 requests**
+[UI pair](../evidence/vscode/COMPARISON.md) shows **9 → 1 requests**
 before submission after applying Helix-selected instructions. That improvement
 belongs to the instruction change, not to Relay alone. The shared missing-input
 guard is ordinary Python; it is not Relay middleware.

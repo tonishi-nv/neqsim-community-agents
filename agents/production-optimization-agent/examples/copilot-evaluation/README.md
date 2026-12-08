@@ -192,7 +192,7 @@ optional plain opening. After any code update, make a fresh pair.
 
 ### Recorded VS Code result
 
-The [saved UI comparison](presentation/live-ui/comparison/COMPARISON.md) from
+The [saved UI comparison](evidence/vscode/COMPARISON.md) from
 2 December 2026 shows:
 
 | Measure | Baseline | Candidate |
@@ -214,14 +214,14 @@ The candidate also avoided four document reads and four blocked screenings.
 This is one UI pair. Exact backend model identity, token usage and instruction
 snapshots were not captured; elapsed time includes orchestration and possible
 approval pauses. It does not establish general speed or cost savings. The
-[SDK rehearsals](presentation/COMPARISON.md) and
+[SDK rehearsals](evidence/sdk-study/COMPARISON.md) and
 [held-out optimizer results](evidence/helix-optimization/COMPARISON.md) are separate evidence.
 
 ### Complete the engineering task
 
 After saving the comparison, enter `40` in option C's `suction_temperature_degC`
 cell for this synthetic example. Start a fresh candidate chat with the same prompt,
-then evaluate its run. The [recorded SDK follow-up](presentation/completed-note.md)
+then evaluate its run. The [recorded SDK follow-up](evidence/sdk-study/completed-note.md)
 executed all 12 methods and ranked A/B/C at approximately 2,018/2,248/2,463 kW.
 Restore the blank before repeating the missing-input demo. Screening still requires
 qualified review and validated NeqSim follow-up before an operating decision.
@@ -252,7 +252,18 @@ agent change.
 - [Implementation and skill mapping](scripts/README.md) · [Tests](tests/README.md)
 - [Validation record](docs/VALIDATION.md) · [Upstream conventions](docs/upstream-alignment.md)
 
-`study/` holds the engineering inputs; `evidence/` and `presentation/` hold recorded
-results. `cases/` contains regression fixtures. `archive/` contains earlier
-experiments and is not loaded by the demo. Generated environments, exports and raw
-runs are ignored by Git; public reports retain their original evidence and hashes.
+For the live demo, use these entry points:
+
+```text
+README.md / PRESENTER.md    Setup and live run sheet
+study/                     Engineering brief and CSV inputs
+tool-workflow.md            Baseline workflow
+optimized-workflow.md       Selected workflow
+presentation/               PowerPoint, PDF and speaker notes
+```
+
+`scripts/`, `config/` and the setup files implement the demo. `tests/` and `cases/`
+check it and support the instruction search. [evidence/](evidence/README.md) keeps
+one copy of each recorded result and the frozen input text. `docs/` explains the
+integration. Generated environments, exports and raw runs stay local and are
+ignored by Git. Earlier experiments are retained in Git history.

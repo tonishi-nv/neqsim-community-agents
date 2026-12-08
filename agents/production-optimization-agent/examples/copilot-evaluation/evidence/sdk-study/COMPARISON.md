@@ -33,10 +33,10 @@ The gain measured below is fewer unnecessary requests while preserving a correct
 | 1: 20261202T144534-eddc6051f2 → 20261202T144635-708952e58b | 8 → 1 | 3 → 0 | PASS → PASS |
 | 2: 20261202T144816-f4e4036a65 → 20261202T144831-7781c29164 | 8 → 1 | 3 → 0 | PASS → PASS |
 
-The screenshot pages show pair 1, not the averages. The engineering methods are unchanged screening approximations. Input-token totals include repeated and possibly cached context. These few rehearsals do not establish general speed or cost savings; UI behavior depends on its model, context and permissions.
+The engineering methods are unchanged screening approximations. Input-token totals include repeated and possibly cached context. These few rehearsals do not establish general speed or cost savings; UI behavior depends on its model, context and permissions.
 
-[Input snapshot](operating-points.csv) · [Before note](before-note.md) · [After note](after-note.md) · [Evidence and hashes](evidence.json)
+[Frozen input text](../input-snapshots.json) · [Decisions, measurements and hashes](evidence.json)
 
 ## Separate completed-data follow-up
 
-After the missing temperature was supplied, run `20261202T145159-eab532d92a` passed and executed 12 actual skill calculations. It ranked A / B / C. This changed-input run is not included in the before/after averages. [Completed engineering note](completed-note.md) · [Updated input snapshot](completed-operating-points.csv).
+After the missing temperature was supplied, run `20261202T145159-eab532d92a` passed and executed 12 actual skill calculations. It ranked A / B / C. This changed-input run is not included in the before/after averages. [Completed engineering note](completed-note.md) · [Updated input snapshot](../input-snapshots.json).

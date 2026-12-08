@@ -83,7 +83,7 @@ The separate [held-out SDK confirmation](../evidence/helix-optimization/COMPARIS
 passed **8/8 for both variants**. Mean requests fell **8.00 → 3.88**, reported input
 tokens **46,689.62 → 33,717.38**, and calculations stayed **9.00 → 9.00**. Time was
 **13.13 → 13.28 seconds**; this experiment showed no speedup. The later
-[VS Code comparison](../presentation/live-ui/comparison/COMPARISON.md) is a separate pair.
+[VS Code comparison](../evidence/vscode/COMPARISON.md) is a separate pair.
 
 ## From selected text to Copilot
 

@@ -44,7 +44,7 @@ executes all four methods for one option.
 | Copilot SDK rehearsal | `run_copilot.py`, `copilot_trace.py`, `trace_adapter.py` |
 | Helix search and report | `optimize_workflow.py`, `report_optimization.py` |
 | Offline evidence pages and PowerPoint | `present_study.py`, `build_presentation.py` |
-| Optional native telemetry / Compass | `attach_native.py`, `compass_review.py` |
+| Optional native telemetry | `attach_native.py` |
 
 Evaluation, search and reporting are maintainer commands, not MCP tools exposed
 to the engineering agent. The two setup shell scripts at the example root bootstrap

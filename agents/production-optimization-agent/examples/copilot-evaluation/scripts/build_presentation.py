@@ -95,8 +95,7 @@ def table(slide, x, y, widths, rows, row_h=0.64, size=19):
 
 
 def main():
-    evidence = json.loads((OUT / "live-ui/evidence.json").read_text())
-    pair = evidence["pairs"][0]
+    pair = json.loads((ROOT / "evidence/vscode/comparison.json").read_text())
     before, after = pair["before"], pair["after"]
     b, a = before["metrics"], after["metrics"]
     manuscript = (OUT / "DEMO-DRAFT.md").read_text()
@@ -189,7 +188,7 @@ def main():
     s = new(
         "Start with the engineer’s study and input tables",
         "Three pressure options. One missing temperature. A screening note is the deliverable.",
-        "Source: presentation/live-ui/operating-points.csv and STUDY.md · Educational screening",
+        "Source: evidence/input-snapshots.json · Public synthetic screening",
         1,
     )
     table(
@@ -563,10 +562,12 @@ def main():
     s = new(
         "Supply the missing temperature and complete the study",
         "Separate SDK follow-up: the engineer supplies 40 °C for option C, then runs the candidate again.",
-        "Source: presentation/completed-note.md · Separate Sol/Copilot SDK run, not part of the UI comparison",
+        "Source: evidence/sdk-study/completed-note.md · Separate Sol/Copilot SDK run, not part of the UI comparison",
         10,
     )
-    complete = json.loads((OUT / "evidence.json").read_text())["completed_followup"]
+    complete = json.loads((ROOT / "evidence/sdk-study/evidence.json").read_text())[
+        "completed_followup"
+    ]
     decision = complete["decision"]
     table(
         s,

@@ -5,8 +5,8 @@ These artifacts use actual engineering MCP records from two VS Code chats:
 - Before: `20261202T190233-79cdf7352a` (baseline label).
 - After: `20261202T215457-4f3b0b9831` (candidate label).
 
-Open [the detailed comparison](comparison/COMPARISON.md), or the offline
-[results page](02-before-after.html). The [presentation draft](../DEMO-DRAFT.md)
+Open [the detailed comparison](COMPARISON.md), or the offline
+[PDF deck](../../presentation/equinor-copilot-engineering-demo-draft.pdf). The [presentation draft](../../presentation/DEMO-DRAFT.md)
 provides the speaking sequence and genuine UI screenshot placeholders.
 
 Both saved decisions identify option C's missing suction temperature. The baseline
@@ -30,17 +30,13 @@ these artifacts cannot establish its exact backend model or verify that both
 chats used identical settings. Confirm the model and custom-agent selection in
 the UI. Do not label this pair as Sol or claim measured token/cost savings.
 
-The HTML/PNG pages are generated from actual tool records, **not screenshots of
-Copilot Chat**. `evidence.json` embeds the decisions and evaluations with original
-file hashes. Raw run links in the detailed report refer to local ignored runtime
-artifacts; they will not exist in a fresh clone. The committed notes, snapshots,
-JSON evidence, and rendered pages provide the offline record.
+[comparison.json](comparison.json) embeds the decisions, evaluations, captured
+configuration and original evidence hashes. Raw run links in the detailed report
+refer to local ignored artifacts; they will not exist in a fresh clone. Exact
+input text is in [input-snapshots.json](../input-snapshots.json).
 
-`STUDY.md` is an unchanged input snapshot. Its relative example links retain their
-original location; use the [current study](../../study/STUDY.md) for navigation.
-
-The prior SDK pairs and completed-data follow-up remain in the parent folder.
-They are separate measurements and are not included in this pair's numbers.
+The [SDK pairs and completed-data follow-up](../sdk-study/COMPARISON.md) are separate
+measurements and are not included in this pair's numbers.
 
 ## Regenerate with saved runs
 

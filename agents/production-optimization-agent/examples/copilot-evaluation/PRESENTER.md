@@ -88,7 +88,7 @@ fresh chat with the same model and exact prompt from step 1. Save `AFTER_RUN_ID`
 Open the printed `COMPARISON.md`. Show correctness, requests and actual calculations.
 Use the numbers from your live pair; native metrics may say “not captured”.
 
-The [recorded UI pair](presentation/live-ui/comparison/COMPARISON.md) had **9 → 1
+The [recorded UI pair](evidence/vscode/COMPARISON.md) had **9 → 1
 requests** before submission and **4 → 0 blocked screenings**. Both answers named
 C's missing temperature. The baseline's strict FAIL was a field-path format
 mismatch; the candidate passed. Neither performed calculations with incomplete data.
@@ -109,12 +109,6 @@ and skills. They do not need to operate the optimizer.”
 ## Offline fallback
 
 The deck includes speaker notes and six placeholders for your own UI screenshots.
-These saved pages are rendered evidence, not Copilot Chat screenshots:
-
-- [UI inputs](presentation/live-ui/01-inputs.png)
-- [UI verdicts and counts](presentation/live-ui/02-before-after.png)
-- [Instruction change and library roles](presentation/live-ui/04-integration.png)
-- [Completed-data SDK follow-up](presentation/03-completed-study.png)
-
-Label the last page as a separate SDK rehearsal. The [slide manuscript](presentation/DEMO-DRAFT.md)
-contains the supporting explanation and source links.
+Use the PDF when PowerPoint is unavailable. Slides 2, 6 and 10 cover the inputs and
+recorded UI comparison; slide 11 is the separate completed-data SDK follow-up.
+The [slide manuscript](presentation/DEMO-DRAFT.md) links the underlying evidence.

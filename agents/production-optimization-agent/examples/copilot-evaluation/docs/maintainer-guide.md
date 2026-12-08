@@ -41,8 +41,8 @@ Then package the reviewed result:
 
 Reload VS Code and select the candidate custom agent in a fresh chat.
 [Helix explained](helix-explained.md) covers the genetic algorithm, objective,
-train/test split and saved provenance. The [discovery record](DISCOVERY.md) includes
-rejected approaches. A fixed seed does not make hosted LLM executions identical.
+train/test split and saved provenance. The [evidence guide](../evidence/README.md)
+links the earlier exploration record. A fixed seed does not make hosted LLM executions identical.
 
 ## Rehearse through Copilot SDK
 
@@ -81,10 +81,7 @@ alone is not a distributed trace ID. Missing native metrics mean “not captured
 Reported input tokens can include repeated or cached context; they are not billed
 cost. Elapsed UI time can include approval pauses.
 
-[Compass](https://github.com/NVIDIA-NeMo/nemo-compass) is optional. See
-[compass_review.py](../scripts/compass_review.py) for its commands. The tested input
-is SDK event-derived ATIF; direct VS Code OTLP import is unvalidated. Compass did
-not select the prepared candidate.
+Compass is outside this demo; the measured improvement uses Relay and Helix.
 
 ## Generate an offline comparison
 
@@ -98,8 +95,8 @@ From your evaluated study runs:
 Repeat `--pair BEFORE AFTER` to include further repetitions. Add
 `--followup-run COMPLETE_RUN_ID` for a completed-data page. The report aggregates
 all supplied pairs; the pages display the first pair. Use a new output directory.
-This makes no inference calls. Saved presentation snapshots are historical evidence;
-do not overwrite them with new measurements.
+This makes no inference calls. Keep generated pages under `reports/`. The checked-in `evidence/` files are
+historical results; do not overwrite them with new measurements.
 
 To rebuild the editable deck from its checked-in evidence and speaker notes:
 

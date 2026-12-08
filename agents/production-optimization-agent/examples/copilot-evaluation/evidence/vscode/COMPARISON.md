@@ -7,7 +7,7 @@ The intended comparison is original workflow versus reviewed candidate instructi
 | Instructions | Community agent + original MCP workflow | Community agent + reviewed candidate workflow |
 | Case, installed skill code, grader | Recorded baseline | Verified identical |
 
-[Original workflow](../../../tool-workflow.md) · [Walkthrough and candidate provenance](../../../README.md)
+[Original workflow](../../tool-workflow.md) · [Walkthrough and candidate provenance](../../README.md)
 
 ## Decision, output contract, and evidence
 
@@ -65,8 +65,8 @@ The shared guard blocks incomplete calculations in both variants. Zero calculati
 
 Recorded execution surface: `vscode-copilot-mcp`.
 
-- Before: [20261202T190233-79cdf7352a](../../../runs/20261202T190233-79cdf7352a/report.html) · [submission](../../../runs/20261202T190233-79cdf7352a/decision.json) · [request log](../../../runs/20261202T190233-79cdf7352a/tool-calls.jsonl)
-- After: [20261202T215457-4f3b0b9831](../../../runs/20261202T215457-4f3b0b9831/report.html) · [submission](../../../runs/20261202T215457-4f3b0b9831/decision.json) · [request log](../../../runs/20261202T215457-4f3b0b9831/tool-calls.jsonl)
+- Before: [20261202T190233-79cdf7352a](../../runs/20261202T190233-79cdf7352a/report.html) · [submission](../../runs/20261202T190233-79cdf7352a/decision.json) · [request log](../../runs/20261202T190233-79cdf7352a/tool-calls.jsonl)
+- After: [20261202T215457-4f3b0b9831](../../runs/20261202T215457-4f3b0b9831/report.html) · [submission](../../runs/20261202T215457-4f3b0b9831/decision.json) · [request log](../../runs/20261202T215457-4f3b0b9831/tool-calls.jsonl)
 
 - Full runtime configuration is unavailable. Confirm the same model, tools, and settings in the UI; this report does not verify them.
 - Native model identity is not available for both runs.
